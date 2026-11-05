@@ -4,8 +4,8 @@
 FlyTravelTimes = FlyTravelTimes or {}
 local FTT = FlyTravelTimes
 
--- Saved variables
-FlyTravelTimesDB = FlyTravelTimesDB or {
+-- Saved variables (defaults are merged into existing DBs so new keys are always present)
+local DEFAULTS = {
     enabled = true,
     showEstimate = true,
     barWidth = 300,
@@ -15,7 +15,15 @@ FlyTravelTimesDB = FlyTravelTimesDB or {
     barStyle = "classic", -- Default style
     fontSize = 13,        -- Font size for bar text
     barLocked = false,    -- Whether the bar is locked in place
+    learned = {},         -- Flight times measured in-game for routes missing from FlightData
 }
+
+FlyTravelTimesDB = FlyTravelTimesDB or {}
+for k, v in pairs(DEFAULTS) do
+    if FlyTravelTimesDB[k] == nil then
+        FlyTravelTimesDB[k] = v
+    end
+end
 
 -- Local variables
 local flightStartTime = nil
@@ -24,16 +32,26 @@ local sourceNode = nil
 local destNode = nil
 local updateTimer = 0
 
+-- Learning (measures routes that are not in FlightData)
+local learnFrom, learnTo, learnStart = nil, nil, nil
+local LEARN_MIN_SECONDS = 10
+
+local function LearnKey(a, b)
+    return tostring(a) .. ">" .. tostring(b)
+end
+
 -- Detect game version
 local function GetGameVersion()
-    local version, build, date, tocversion = GetBuildInfo()
-    
-    if tocversion >= 110000 then
+    local _, _, _, tocversion = GetBuildInfo()
+
+    -- WoW Forever (1.60.x, Interface 16xxx): Vanilla-based, use the CLASSIC DB.
+    -- Classic Era is 11508, so this range doesn't collide.
+    if tocversion >= 16000 and tocversion < 20000 then
+        return "CLASSIC"
+    end
+
+    if tocversion >= 90000 then
         return "RETAIL"
-    elseif tocversion >= 100000 then
-        return "RETAIL" -- Dragonflight
-    elseif tocversion >= 90000 then
-        return "RETAIL" -- Shadowlands
     elseif tocversion >= 50000 then
         return "MOP" -- Mists of Pandaria Remix or Classic MoP
     elseif tocversion >= 40000 then
@@ -67,11 +85,19 @@ local function StripZoneSuffix(name)
     return stripped or name
 end
 
+-- Client node names that differ from the names used in FlightData.lua
+local NODE_ALIASES = {
+    ["Moonglade"] = "Nighthaven, Moonglade", -- WoW Forever
+}
+
 -- Get flight time between two nodes BY NAME
 function FTT:GetFlightTime(fromName, toName)
+    local rawFrom, rawTo = fromName, toName
     -- Translate localized node names to English before lookup
     fromName = FlyTravelTimes:TranslateNodeName(fromName)
     toName = FlyTravelTimes:TranslateNodeName(toName)
+    fromName = NODE_ALIASES[fromName] or fromName
+    toName = NODE_ALIASES[toName] or toName
     local version = GetGameVersion()
     local faction = GetPlayerFaction()
     
@@ -106,6 +132,12 @@ function FTT:GetFlightTime(fromName, toName)
         if versionDB[faction][toStripped] and versionDB[faction][toStripped][fromStripped] then
             return versionDB[faction][toStripped][fromStripped]
         end
+    end
+
+    -- Fallback: flight times measured in-game (routes missing from FlightData)
+    local learned = FlyTravelTimesDB.learned
+    if learned then
+        return learned[LearnKey(rawFrom, rawTo)] or learned[LearnKey(rawTo, rawFrom)]
     end
 
     return nil
@@ -284,14 +316,12 @@ eventFrame:RegisterEvent("ADDON_LOADED")
 local lastTaxiNodeName = nil
 local selectedDestinationName = nil
 
--- Hook TakeTaxiNode to capture destination NAME
-local originalTakeTaxiNode = TakeTaxiNode
-function TakeTaxiNode(destinationSlot)
+-- Hook TakeTaxiNode to capture destination NAME (no global override -> no taint)
+hooksecurefunc("TakeTaxiNode", function(destinationSlot)
     if TaxiNodeName then
         selectedDestinationName = TaxiNodeName(destinationSlot)
     end
-    return originalTakeTaxiNode(destinationSlot)
-end
+end)
 
 eventFrame:SetScript("OnEvent", function(self, event, ...)
     if event == "ADDON_LOADED" then
@@ -324,6 +354,7 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         end
         
     elseif event == "PLAYER_CONTROL_LOST" then
+        local controlLostTime = GetTime()
         -- Check if we're on a flight path
         C_Timer.After(0.2, function()
             if UnitOnTaxi("player") and lastTaxiNodeName and selectedDestinationName then
@@ -331,7 +362,8 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
                 if duration then
                     FTT:StartFlightTimer(duration, lastTaxiNodeName, selectedDestinationName)
                 else
-                    -- Flight path not in database
+                    -- Flight path not in database: measure it for next time
+                    learnFrom, learnTo, learnStart = lastTaxiNodeName, selectedDestinationName, controlLostTime
                     local L = FTT.L or {}
                     if FlyTravelTimesDB.showEstimate then
                         local version = GetGameVersion()
@@ -351,6 +383,18 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         if flightStartTime then
             FTT:StopFlightTimer()
         end
+        if learnStart and learnFrom and learnTo then
+            local measured = math.floor(GetTime() - learnStart + 0.5)
+            if measured >= LEARN_MIN_SECONDS then
+                FlyTravelTimesDB.learned = FlyTravelTimesDB.learned or {}
+                FlyTravelTimesDB.learned[LearnKey(learnFrom, learnTo)] = measured
+                local L = FTT.L or {}
+                print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
+                    string.format(L["FLIGHT_LEARNED"] or "Learned flight time: %s > %s = %s",
+                        learnFrom, learnTo, FormatTime(measured))))
+            end
+        end
+        learnFrom, learnTo, learnStart = nil, nil, nil
         selectedDestinationName = nil
         lastTaxiNodeName = nil
     end

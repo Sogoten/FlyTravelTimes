@@ -2,6 +2,20 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.1.8] - 2026-11-05
+
+### Added
+- 🏰 **WoW Forever support** - Added `FlyTravelTimes_Camelot.toc` (Interface 16001, patch 1.60.1). Uses the Classic flight database.
+
+### Fixed
+- 🐛 SavedVariables now merge missing default keys into existing databases (`fontSize`, `barLocked`, `barStyle`, ...).
+- 🔧 Replaced the global `TakeTaxiNode` override with `hooksecurefunc` to avoid taint.
+- 🔧 `GetGameVersion()` now explicitly detects the Forever client (Interface 16xxx).
+- 🧠 **Learned flight times** - Routes missing from the database (e.g. new WoW Forever nodes) are now timed on the first flight and saved in `FlyTravelTimesDB.learned`; from then on they show the bar and tooltip time like any other route. Message localized in all 8 languages.
+- 🔧 Added node alias for Moonglade (Forever returns `Moonglade`, database uses `Nighthaven, Moonglade`).
+
+---
+
 ## [1.1.7] - 2026-06-29
 
 ### Added
