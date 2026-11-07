@@ -2,6 +2,14 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.1.9] - 2026-11-07
+
+### Changed
+- 📦 **Single TOC file** - Replaced the 7 per-version TOC files (`_Camelot`, `_Cata`, `_Mop`, `_TBC`, `_Vanilla`, `_Wrath`) with one `FlyTravelTimes.toc` listing all supported Interface versions: `120105, 50504, 20506, 16001, 11509` (Retail, MoP Classic, TBC Anniversary, WoW Forever, Classic Era).
+- 🔧 Updated Interface numbers to the current client builds.
+
+---
+
 ## [1.1.8] - 2026-11-05
 
 ### Added
