@@ -34,7 +34,9 @@ local updateTimer = 0
 
 -- Learning (measures routes that are not in FlightData)
 local learnFrom, learnTo, learnStart = nil, nil, nil
+local learnExpected = nil -- duration the timer used for this flight (nil = unknown route)
 local LEARN_MIN_SECONDS = 10
+local LEARN_ANNOUNCE_DIFF = 3 -- seconds
 
 local function LearnKey(a, b)
     return tostring(a) .. ">" .. tostring(b)
@@ -93,6 +95,13 @@ local NODE_ALIASES = {
 -- Get flight time between two nodes BY NAME
 function FTT:GetFlightTime(fromName, toName)
     local rawFrom, rawTo = fromName, toName
+
+    -- Measured in-game time for this exact direction wins over the database
+    -- (the DB is not always symmetric: A>B and B>A can differ by ~20s)
+    local learned = FlyTravelTimesDB.learned
+    if learned and learned[LearnKey(rawFrom, rawTo)] then
+        return learned[LearnKey(rawFrom, rawTo)]
+    end
     -- Translate localized node names to English before lookup
     fromName = FlyTravelTimes:TranslateNodeName(fromName)
     toName = FlyTravelTimes:TranslateNodeName(toName)
@@ -135,9 +144,8 @@ function FTT:GetFlightTime(fromName, toName)
     end
 
     -- Fallback: flight times measured in-game (routes missing from FlightData)
-    local learned = FlyTravelTimesDB.learned
     if learned then
-        return learned[LearnKey(rawFrom, rawTo)] or learned[LearnKey(rawTo, rawFrom)]
+        return learned[LearnKey(rawTo, rawFrom)]
     end
 
     return nil
@@ -287,7 +295,15 @@ timerFrame:SetScript("OnUpdate", function(self, elapsed)
     local remaining = flightDuration - elapsedTime
     
     if remaining <= 0 then
-        FTT:StopFlightTimer()
+        if UnitOnTaxi("player") then
+            -- Still flying (estimate was too short): keep the bar full until control is regained
+            local L = FTT.L or {}
+            self.bar:SetValue(flightDuration)
+            self.text:SetText(string.format(L["REMAINING"] or "%s remaining (%d%%)", FormatTime(0), 100))
+            self.bar.spark:SetPoint("CENTER", self.bar, "RIGHT", 0, 0)
+        else
+            FTT:StopFlightTimer()
+        end
         return
     end
     
@@ -359,11 +375,13 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         C_Timer.After(0.2, function()
             if UnitOnTaxi("player") and lastTaxiNodeName and selectedDestinationName then
                 local duration = FTT:GetFlightTime(lastTaxiNodeName, selectedDestinationName)
+                -- Always measure the real flight time so the next flight on this route is exact
+                learnFrom, learnTo, learnStart = lastTaxiNodeName, selectedDestinationName, controlLostTime
+                learnExpected = duration
                 if duration then
                     FTT:StartFlightTimer(duration, lastTaxiNodeName, selectedDestinationName)
                 else
-                    -- Flight path not in database: measure it for next time
-                    learnFrom, learnTo, learnStart = lastTaxiNodeName, selectedDestinationName, controlLostTime
+                    -- Flight path not in database: measured below for next time
                     local L = FTT.L or {}
                     if FlyTravelTimesDB.showEstimate then
                         local version = GetGameVersion()
@@ -385,16 +403,27 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         end
         if learnStart and learnFrom and learnTo then
             local measured = math.floor(GetTime() - learnStart + 0.5)
-            if measured >= LEARN_MIN_SECONDS then
+            -- Ignore bogus measurements (interrupted flights): must be >= 10s and,
+            -- if we had an estimate, within 50%..200% of it
+            local plausible = measured >= LEARN_MIN_SECONDS
+            if plausible and learnExpected then
+                plausible = measured >= learnExpected * 0.5 and measured <= learnExpected * 2
+            end
+            if plausible then
                 FlyTravelTimesDB.learned = FlyTravelTimesDB.learned or {}
-                FlyTravelTimesDB.learned[LearnKey(learnFrom, learnTo)] = measured
-                local L = FTT.L or {}
-                print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
-                    string.format(L["FLIGHT_LEARNED"] or "Learned flight time: %s > %s = %s",
-                        learnFrom, learnTo, FormatTime(measured))))
+                local key = LearnKey(learnFrom, learnTo)
+                local previous = FlyTravelTimesDB.learned[key] or learnExpected
+                FlyTravelTimesDB.learned[key] = measured
+                -- Only announce when it is new or differs noticeably from what we had
+                if not previous or math.abs(previous - measured) >= LEARN_ANNOUNCE_DIFF then
+                    local L = FTT.L or {}
+                    print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
+                        string.format(L["FLIGHT_LEARNED"] or "Learned flight time: %s > %s = %s",
+                            learnFrom, learnTo, FormatTime(measured))))
+                end
             end
         end
-        learnFrom, learnTo, learnStart = nil, nil, nil
+        learnFrom, learnTo, learnStart, learnExpected = nil, nil, nil, nil
         selectedDestinationName = nil
         lastTaxiNodeName = nil
     end
@@ -504,6 +533,11 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
         local statusMsg = FlyTravelTimesDB.barLocked and (L["BAR_LOCKED"] or "Bar locked") or (L["BAR_UNLOCKED"] or "Bar unlocked")
         print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes", statusMsg))
 
+    elseif msg == "resettimes" then
+        FlyTravelTimesDB.learned = {}
+        print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
+            L["TIMES_RESET"] or "Learned flight times cleared"))
+
     elseif msg:match("^fontsize") then
         local sizeStr = msg:match("^fontsize%s+(%d+)")
         if sizeStr then
@@ -530,6 +564,7 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
         print("  " .. (L["CMD_RESET"] or "/ftt reset - Reset bar position"))
         print("  " .. (L["CMD_LOCK"] or "/ftt lock - Lock/unlock the bar position"))
         print("  " .. (L["CMD_FONTSIZE"] or "/ftt fontsize <6-32> - Set font size"))
+        print("  " .. (L["CMD_RESETTIMES"] or "/ftt resettimes - Clear learned flight times"))
         print("  /ftt style <name> - Change bar style")
         print("  /ftt style list - Show all available styles")
         print("  " .. (L["CMD_HELP"] or "Drag the bar to move it"))

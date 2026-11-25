@@ -2,6 +2,21 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.1.10] - 2026-11-26
+
+### Fixed
+- 🐛 **Timer stopped too early on some routes** - The bar used to disappear the moment the estimate ran out, even if the flight was still going on. It now stays at `0:00` (100%) until you actually land.
+- 🐛 **Routes that are not symmetric** (e.g. A > B takes 3:12 but B > A takes ~20s longer) - The reverse-direction lookup reused the other direction's time. Flight times are now measured on every flight and stored **per direction**; the measured time is used from the next flight on and takes priority over the built-in database.
+
+### Added
+- 🧹 `/ftt resettimes` - Clears all measured flight times (back to the built-in database). Localized in all 8 languages.
+
+### Changed
+- The "Learned flight time" chat message now only appears for new routes or when the measured time differs by 3 seconds or more from the stored value.
+- Interrupted flights are ignored when measuring (shorter than 10s, or below 50% / above 200% of the expected time).
+
+---
+
 ## [1.1.9] - 2026-11-07
 
 ### Changed

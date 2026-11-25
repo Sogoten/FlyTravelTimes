@@ -42,6 +42,8 @@ FTT.L = {
 
     -- Learned flight times
     ["FLIGHT_LEARNED"] = "Learned flight time: %s > %s = %s",
+    ["CMD_RESETTIMES"] = "/ftt resettimes - Clear learned flight times",
+    ["TIMES_RESET"] = "Learned flight times cleared",
 }
 
 -- German (Deutsch)
@@ -62,6 +64,8 @@ if locale == "deDE" then
     FTT.L["CMD_RESET"] = "/ftt reset - Position zurücksetzen"
     FTT.L["CMD_HELP"] = "Ziehe die Leiste, um sie zu verschieben"
     FTT.L["FLIGHT_LEARNED"] = "Flugzeit gelernt: %s > %s = %s"
+    FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - Gelernte Flugzeiten löschen"
+    FTT.L["TIMES_RESET"] = "Gelernte Flugzeiten gelöscht"
 
 -- French (Français)
 elseif locale == "frFR" then
@@ -81,6 +85,8 @@ elseif locale == "frFR" then
     FTT.L["CMD_RESET"] = "/ftt reset - Réinitialiser la position"
     FTT.L["CMD_HELP"] = "Faites glisser la barre pour la déplacer"
     FTT.L["FLIGHT_LEARNED"] = "Temps de vol enregistré : %s > %s = %s"
+    FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - Effacer les temps de vol enregistrés"
+    FTT.L["TIMES_RESET"] = "Temps de vol enregistrés effacés"
 
 -- Spanish (Español)
 elseif locale == "esES" or locale == "esMX" then
@@ -100,6 +106,8 @@ elseif locale == "esES" or locale == "esMX" then
     FTT.L["CMD_RESET"] = "/ftt reset - Restablecer posición"
     FTT.L["CMD_HELP"] = "Arrastra la barra para moverla"
     FTT.L["FLIGHT_LEARNED"] = "Tiempo de vuelo aprendido: %s > %s = %s"
+    FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - Borrar tiempos de vuelo aprendidos"
+    FTT.L["TIMES_RESET"] = "Tiempos de vuelo aprendidos borrados"
 
 -- Russian (Русский)
 elseif locale == "ruRU" then
@@ -119,6 +127,8 @@ elseif locale == "ruRU" then
     FTT.L["CMD_RESET"] = "/ftt reset - Сбросить позицию"
     FTT.L["CMD_HELP"] = "Перетащите панель, чтобы переместить её"
     FTT.L["FLIGHT_LEARNED"] = "Время полёта сохранено: %s > %s = %s"
+    FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - Очистить сохранённое время полётов"
+    FTT.L["TIMES_RESET"] = "Сохранённое время полётов очищено"
 
 -- Simplified Chinese (简体中文)
 elseif locale == "zhCN" then
@@ -138,6 +148,8 @@ elseif locale == "zhCN" then
     FTT.L["CMD_RESET"] = "/ftt reset - 重置位置"
     FTT.L["CMD_HELP"] = "拖动条以移动位置"
     FTT.L["FLIGHT_LEARNED"] = "已记录飞行时间：%s > %s = %s"
+    FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - 清除已记录的飞行时间"
+    FTT.L["TIMES_RESET"] = "已清除记录的飞行时间"
 
 -- Traditional Chinese (繁體中文)
 elseif locale == "zhTW" then
@@ -157,6 +169,8 @@ elseif locale == "zhTW" then
     FTT.L["CMD_RESET"] = "/ftt reset - 重置位置"
     FTT.L["CMD_HELP"] = "拖曳時間條以移動位置"
     FTT.L["FLIGHT_LEARNED"] = "已記錄飛行時間：%s > %s = %s"
+    FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - 清除已記錄的飛行時間"
+    FTT.L["TIMES_RESET"] = "已清除記錄的飛行時間"
 
 -- Greek (Ελληνικά)
 elseif locale == "elGR" then
@@ -176,4 +190,6 @@ elseif locale == "elGR" then
     FTT.L["CMD_RESET"] = "/ftt reset - Επαναφορά θέσης μπάρας"
     FTT.L["CMD_HELP"] = "Σύρε τη μπάρα για να τη μετακινήσεις"
     FTT.L["FLIGHT_LEARNED"] = "Καταγράφηκε χρόνος πτήσης: %s > %s = %s"
+    FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - Διαγραφή καταγεγραμμένων χρόνων πτήσης"
+    FTT.L["TIMES_RESET"] = "Οι καταγεγραμμένοι χρόνοι πτήσης διαγράφηκαν"
 end
