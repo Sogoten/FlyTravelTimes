@@ -2,6 +2,13 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.1.11] - 2026-11-28
+
+### Added
+- 🇫🇷 **French (frFR) Alliance flight nodes** - Added the Alliance nodes of Classic (Stormwind, Sentinel Hill, Lakeshire, Ironforge, Menethil Harbor, Thelsamar, Darkshire, Southshore, Refuge Pointe, Aerie Peak, Nethergarde Keep, Chillwind Camp, Morgan's Vigil, Auberdine) plus `Ratchet, les Tarides`. French Alliance players now get the flight time from the first flight instead of having to wait for it to be measured.
+
+---
+
 ## [1.1.10] - 2026-11-26
 
 ### Fixed

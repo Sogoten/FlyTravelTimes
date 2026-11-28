@@ -89,6 +89,9 @@ FlyTravelTimes.LocaleNodeNames["frFR"] = {
     ["Cabestan, les Tarides"]                                    = "Ratchet, The Barrens",
     ["Sanctuaire d'émeraude, Gangrebois"]                       = "Emerald Sanctuary, Felwood",
     ["Bourbe-à-brac, marécage d'Âprefange"]                     = "Mudsprocket, Dustwallow Marsh",
+    -- Kalimdor (Alliance)
+    ["Auberdine, Sombrivage"]                                     = "Auberdine, Darkshore",
+    ["Ratchet, les Tarides"]                                      = "Ratchet, The Barrens",
     -- Outland
     ["Thrallmar, péninsule des Flammes infernales"]              = "Thrallmar, Hellfire Peninsula",
     ["Guet de l'épervier, péninsule des Flammes infernales"]    = "Falcon Watch, Hellfire Peninsula",
@@ -123,6 +126,20 @@ FlyTravelTimes.LocaleNodeNames["frFR"] = {
     ["Lune-d'argent"]                                           = "Silvermoon City",
     ["Tranquillien, Terres fantômes"]                            = "Tranquillien, Ghostlands",
     ["Zul'Aman, Terres fantômes"]                               = "Zul'Aman",
+    -- Eastern Kingdoms (Alliance)
+    ["Hurlevent, Elwynn"]                                         = "Stormwind, Elwynn",
+    ["Colline des sentinelles, marche de l'Ouest"]                = "Sentinel Hill, Westfall",
+    ["Comté-du-Lac, les Carmines"]                                = "Lakeshire, Redridge",
+    ["Forgefer, Dun Morogh"]                                      = "Ironforge, Dun Morogh",
+    ["Port de Menethil, les Paluns"]                              = "Menethil Harbor, Wetlands",
+    ["Thelsamar, Loch Modan"]                                     = "Thelsamar, Loch Modan",
+    ["Darkshire, bois de la Pénombre"]                            = "Darkshire, Duskwood",
+    ["Austrivage, Hillsbrad"]                                     = "Southshore, Hillsbrad",
+    ["Refuge de l'Ornière, Arathi"]                               = "Refuge Pointe, Arathi",
+    ["Nid-de-l'Aigle, Les Hinterlands"]                           = "Aerie Peak, The Hinterlands",
+    ["Rempart-du-Néant, Terres foudroyées"]                       = "Nethergarde Keep, Blasted Lands",
+    ["Camp du Noroît, Maleterres de l'ouest"]                     = "Chillwind Camp, Western Plaguelands",
+    ["Veille de Morgan, Steppes ardentes"]                        = "Morgan's Vigil, Burning Steppes",
 }
 
 -- Strip ", Zone Name" suffix, e.g. "Beutebucht, Schlingendorntal" -> "Beutebucht"
