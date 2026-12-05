@@ -193,3 +193,132 @@ elseif locale == "elGR" then
     FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - Διαγραφή καταγεγραμμένων χρόνων πτήσης"
     FTT.L["TIMES_RESET"] = "Οι καταγεγραμμένοι χρόνοι πτήσης διαγράφηκαν"
 end
+
+
+-- Options panel strings (English defaults, then per-locale overrides)
+do
+    local defaults = {
+        ["CMD_CONFIG"] = "/ftt config - Open the options panel",
+        ["OPT_SUBTITLE"] = "Flight progress bar settings",
+        ["OPT_ENABLED"] = "Enable addon",
+        ["OPT_ESTIMATE"] = "Show flight time in chat",
+        ["OPT_LOCK"] = "Lock bar position",
+        ["OPT_WIDTH"] = "Bar width",
+        ["OPT_HEIGHT"] = "Bar height",
+        ["OPT_FONTSIZE"] = "Font size",
+        ["OPT_STYLE"] = "Bar style",
+        ["OPT_PREVIEW"] = "Preview bar (2 min)",
+        ["OPT_RESET_POS"] = "Reset position",
+        ["OPT_CLEAR_TIMES"] = "Clear learned times",
+    }
+    for k, v in pairs(defaults) do
+        if FTT.L[k] == nil then FTT.L[k] = v end
+    end
+
+    local translations = {
+        ["deDE"] = {
+            ["CMD_CONFIG"] = "/ftt config - Optionsfenster öffnen",
+            ["OPT_SUBTITLE"] = "Einstellungen der Flug-Fortschrittsleiste",
+            ["OPT_ENABLED"] = "Addon aktivieren",
+            ["OPT_ESTIMATE"] = "Flugzeit im Chat anzeigen",
+            ["OPT_LOCK"] = "Leistenposition sperren",
+            ["OPT_WIDTH"] = "Leistenbreite",
+            ["OPT_HEIGHT"] = "Leistenhöhe",
+            ["OPT_FONTSIZE"] = "Schriftgröße",
+            ["OPT_STYLE"] = "Leistenstil",
+            ["OPT_PREVIEW"] = "Leiste testen (2 Min.)",
+            ["OPT_RESET_POS"] = "Position zurücksetzen",
+            ["OPT_CLEAR_TIMES"] = "Gelernte Zeiten löschen",
+        },
+        ["frFR"] = {
+            ["CMD_CONFIG"] = "/ftt config - Ouvrir le panneau d'options",
+            ["OPT_SUBTITLE"] = "Paramètres de la barre de progression du vol",
+            ["OPT_ENABLED"] = "Activer l'addon",
+            ["OPT_ESTIMATE"] = "Afficher le temps de vol dans le chat",
+            ["OPT_LOCK"] = "Verrouiller la position de la barre",
+            ["OPT_WIDTH"] = "Largeur de la barre",
+            ["OPT_HEIGHT"] = "Hauteur de la barre",
+            ["OPT_FONTSIZE"] = "Taille de la police",
+            ["OPT_STYLE"] = "Style de la barre",
+            ["OPT_PREVIEW"] = "Tester la barre (2 min)",
+            ["OPT_RESET_POS"] = "Réinitialiser la position",
+            ["OPT_CLEAR_TIMES"] = "Effacer les temps appris",
+        },
+        ["esES"] = {
+            ["CMD_CONFIG"] = "/ftt config - Abrir el panel de opciones",
+            ["OPT_SUBTITLE"] = "Ajustes de la barra de progreso del vuelo",
+            ["OPT_ENABLED"] = "Activar addon",
+            ["OPT_ESTIMATE"] = "Mostrar tiempo de vuelo en el chat",
+            ["OPT_LOCK"] = "Bloquear posición de la barra",
+            ["OPT_WIDTH"] = "Ancho de la barra",
+            ["OPT_HEIGHT"] = "Alto de la barra",
+            ["OPT_FONTSIZE"] = "Tamaño de fuente",
+            ["OPT_STYLE"] = "Estilo de la barra",
+            ["OPT_PREVIEW"] = "Probar barra (2 min)",
+            ["OPT_RESET_POS"] = "Restablecer posición",
+            ["OPT_CLEAR_TIMES"] = "Borrar tiempos aprendidos",
+        },
+        ["ruRU"] = {
+            ["CMD_CONFIG"] = "/ftt config - Открыть панель настроек",
+            ["OPT_SUBTITLE"] = "Настройки полосы прогресса полёта",
+            ["OPT_ENABLED"] = "Включить аддон",
+            ["OPT_ESTIMATE"] = "Показывать время полёта в чате",
+            ["OPT_LOCK"] = "Закрепить положение панели",
+            ["OPT_WIDTH"] = "Ширина панели",
+            ["OPT_HEIGHT"] = "Высота панели",
+            ["OPT_FONTSIZE"] = "Размер шрифта",
+            ["OPT_STYLE"] = "Стиль панели",
+            ["OPT_PREVIEW"] = "Проверить панель (2 мин)",
+            ["OPT_RESET_POS"] = "Сбросить позицию",
+            ["OPT_CLEAR_TIMES"] = "Очистить измеренное время",
+        },
+        ["zhCN"] = {
+            ["CMD_CONFIG"] = "/ftt config - 打开设置面板",
+            ["OPT_SUBTITLE"] = "飞行进度条设置",
+            ["OPT_ENABLED"] = "启用插件",
+            ["OPT_ESTIMATE"] = "在聊天中显示飞行时间",
+            ["OPT_LOCK"] = "锁定时间条位置",
+            ["OPT_WIDTH"] = "时间条宽度",
+            ["OPT_HEIGHT"] = "时间条高度",
+            ["OPT_FONTSIZE"] = "字体大小",
+            ["OPT_STYLE"] = "时间条样式",
+            ["OPT_PREVIEW"] = "预览时间条（2分钟）",
+            ["OPT_RESET_POS"] = "重置位置",
+            ["OPT_CLEAR_TIMES"] = "清除已记录时间",
+        },
+        ["zhTW"] = {
+            ["CMD_CONFIG"] = "/ftt config - 開啟設定面板",
+            ["OPT_SUBTITLE"] = "飛行進度條設定",
+            ["OPT_ENABLED"] = "啟用插件",
+            ["OPT_ESTIMATE"] = "在聊天中顯示飛行時間",
+            ["OPT_LOCK"] = "鎖定時間條位置",
+            ["OPT_WIDTH"] = "時間條寬度",
+            ["OPT_HEIGHT"] = "時間條高度",
+            ["OPT_FONTSIZE"] = "字體大小",
+            ["OPT_STYLE"] = "時間條樣式",
+            ["OPT_PREVIEW"] = "預覽時間條（2分鐘）",
+            ["OPT_RESET_POS"] = "重置位置",
+            ["OPT_CLEAR_TIMES"] = "清除已記錄時間",
+        },
+        ["elGR"] = {
+            ["CMD_CONFIG"] = "/ftt config - Άνοιγμα πίνακα επιλογών",
+            ["OPT_SUBTITLE"] = "Ρυθμίσεις μπάρας προόδου πτήσης",
+            ["OPT_ENABLED"] = "Ενεργοποίηση addon",
+            ["OPT_ESTIMATE"] = "Εμφάνιση χρόνου πτήσης στο chat",
+            ["OPT_LOCK"] = "Κλείδωμα θέσης μπάρας",
+            ["OPT_WIDTH"] = "Πλάτος μπάρας",
+            ["OPT_HEIGHT"] = "Ύψος μπάρας",
+            ["OPT_FONTSIZE"] = "Μέγεθος γραμματοσειράς",
+            ["OPT_STYLE"] = "Στυλ μπάρας",
+            ["OPT_PREVIEW"] = "Δοκιμή μπάρας (2 λεπτά)",
+            ["OPT_RESET_POS"] = "Επαναφορά θέσης",
+            ["OPT_CLEAR_TIMES"] = "Διαγραφή μαθημένων χρόνων",
+        },
+    }
+    translations["esMX"] = translations["esES"]
+
+    local t = translations[locale]
+    if t then
+        for k, v in pairs(t) do FTT.L[k] = v end
+    end
+end

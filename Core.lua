@@ -163,6 +163,17 @@ local function ApplyFontSize(size)
     timerFrame.routeLabel:SetFont("Fonts\\FRIZQT__.TTF", math.max(size - 2, 8), "OUTLINE")
 end
 
+-- Resize the bar live (used by the options panel)
+local function ApplySize(width, height)
+    timerFrame:SetSize(width, height)
+    timerFrame.bar.spark:SetSize(20, math.max(height - 8, 1) * 2.5)
+end
+
+-- Exposed for Options.lua
+FTT.timerFrame = timerFrame
+FTT.ApplyFontSize = ApplyFontSize
+FTT.ApplySize = ApplySize
+
 -- Format time as MM:SS
 local function FormatTime(seconds)
     if not seconds then return "??:??" end
@@ -350,8 +361,9 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
             if FlyTravelTimesDB.barStyle and FTT.BarStyles then
                 FTT.BarStyles:ApplyStyle(FlyTravelTimesDB.barStyle, timerFrame)
             end
-            -- Apply saved font size
+            -- Apply saved font size and size
             ApplyFontSize(FlyTravelTimesDB.fontSize or 13)
+            ApplySize(FlyTravelTimesDB.barWidth or 300, FlyTravelTimesDB.barHeight or 30)
         end
         
     elseif event == "TAXIMAP_OPENED" then
@@ -533,6 +545,11 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
         local statusMsg = FlyTravelTimesDB.barLocked and (L["BAR_LOCKED"] or "Bar locked") or (L["BAR_UNLOCKED"] or "Bar unlocked")
         print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes", statusMsg))
 
+    elseif msg == "config" or msg == "options" or msg == "settings" then
+        if FTT.OpenOptions then
+            FTT:OpenOptions()
+        end
+
     elseif msg == "resettimes" then
         FlyTravelTimesDB.learned = {}
         print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
@@ -558,6 +575,7 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
 
     else
         print(string.format("|cff00ff00%s|r %s", L["ADDON_NAME"] or "FlyTravelTimes", L["CMD_HEADER"] or "commands:"))
+        print("  " .. (L["CMD_CONFIG"] or "/ftt config - Open the options panel"))
         print("  " .. (L["CMD_TOGGLE"] or "/ftt toggle - Enable/disable addon"))
         print("  " .. (L["CMD_ESTIMATE"] or "/ftt estimate - Toggle estimate messages"))
         print("  " .. (L["CMD_TEST"] or "/ftt test - Test the timer bar"))

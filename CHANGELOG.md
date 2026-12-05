@@ -2,6 +2,23 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.2.0] - 2026-12-05
+
+### Added
+- ⚙️ **Options panel** - New settings panel under Options > AddOns (`/ftt config`). No more slash commands or `/run` hacks:
+  - Checkboxes: enable addon, flight time in chat, lock bar position
+  - **Live sliders** for bar width, bar height and font size (no `/reload` needed)
+  - Style picker with all 10 bar styles
+  - Buttons: preview bar, reset position, clear learned times
+  - A demo bar is shown while the panel is open so every change is visible instantly
+  - Fully localized in all 8 languages
+- `/ftt config` (also `/ftt options`) opens the panel.
+
+### Fixed
+- Saved bar size is now applied on login (the spark height was only correct after a resize).
+
+---
+
 ## [1.1.11] - 2026-11-28
 
 ### Added
