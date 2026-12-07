@@ -1,13 +1,14 @@
-## Interface: 120107, 50504, 20506, 16001, 11509
+## Interface: 120105, 50504, 20506, 16001, 11509
 ## Title: FlyTravelTimes
 ## Notes: Shows a progress bar with remaining flight time for all flight paths
 ## Author: Sogoten
-## Version: 1.2.0
+## Version: 1.2.1
 ## SavedVariables: FlyTravelTimesDB
 
 Locale.lua
 BarStyles.lua
 FlightData.lua
+FlightDataForever.lua
 LocaleNodeNames.lua
 Core.lua
 Options.lua

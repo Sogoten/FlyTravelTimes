@@ -54,14 +54,17 @@ local function MakeCheckbox(labelText, x, y, key)
     return cb
 end
 
-MakeCheckbox(L["OPT_ENABLED"]  or "Enable addon",             16, -60,  "enabled")
-MakeCheckbox(L["OPT_ESTIMATE"] or "Show flight time in chat", 16, -90,  "showEstimate")
-MakeCheckbox(L["OPT_LOCK"]     or "Lock bar position",        16, -120, "barLocked")
+MakeCheckbox(L["OPT_ENABLED"]      or "Enable addon",                       16, -60,  "enabled")
+MakeCheckbox(L["OPT_ESTIMATE"]     or "Show flight time in chat",           16, -88,  "showEstimate")
+MakeCheckbox(L["OPT_LOCK"]         or "Lock bar position",                  16, -116, "barLocked")
+MakeCheckbox(L["OPT_SHOW_PERCENT"] or "Show percentage on bar",             16, -144, "showPercent")
+MakeCheckbox(L["OPT_SHOW_ARRIVAL"] or "Show arrival time (clock)",          16, -172, "showArrival")
+MakeCheckbox(L["OPT_ALERT"]        or "Landing alert (sound + taskbar flash)", 16, -200, "landingAlert")
 
 -- Sliders (no templates, so they work on every client) -----------------------
 local sliders = {}
 
-local function MakeSlider(labelText, y, key, minV, maxV, step, default, onChange)
+local function MakeSlider(labelText, y, key, minV, maxV, step, default, onChange, noPreview)
     local lbl = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
     lbl:SetPoint("TOPLEFT", 16, y)
     lbl:SetText(labelText)
@@ -88,14 +91,14 @@ local function MakeSlider(labelText, y, key, minV, maxV, step, default, onChange
     local valueText = panel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
     valueText:SetPoint("LEFT", s, "RIGHT", 12, 0)
 
-    s.key, s.default, s.valueText = key, default, valueText
+    s.key, s.default, s.valueText, s.noPreview = key, default, valueText, noPreview
     s:SetScript("OnValueChanged", function(self, v)
         v = math.floor(v / step + 0.5) * step
         self.valueText:SetText(v)
         if self.refreshing then return end
         FlyTravelTimesDB[self.key] = v
         onChange(v)
-        EnsurePreview()
+        if not self.noPreview then EnsurePreview() end
     end)
     table.insert(sliders, s)
     return s
@@ -105,13 +108,14 @@ local function CurrentSize()
     return FlyTravelTimesDB.barWidth or 300, FlyTravelTimesDB.barHeight or 30
 end
 
-MakeSlider(L["OPT_WIDTH"]    or "Bar width",  -170, "barWidth",  150, 600, 10, 300, function() FTT.ApplySize(CurrentSize()) end)
-MakeSlider(L["OPT_HEIGHT"]   or "Bar height", -220, "barHeight",  16,  60,  2,  30, function() FTT.ApplySize(CurrentSize()) end)
-MakeSlider(L["OPT_FONTSIZE"] or "Font size",  -270, "fontSize",    6,  32,  1,  13, function(v) FTT.ApplyFontSize(v) end)
+MakeSlider(L["OPT_WIDTH"]    or "Bar width",  -250, "barWidth",  150, 600, 10, 300, function() FTT.ApplySize(CurrentSize()) end)
+MakeSlider(L["OPT_HEIGHT"]   or "Bar height", -300, "barHeight",  16,  60,  2,  30, function() FTT.ApplySize(CurrentSize()) end)
+MakeSlider(L["OPT_FONTSIZE"] or "Font size",  -350, "fontSize",    6,  32,  1,  13, function(v) FTT.ApplyFontSize(v) end)
+MakeSlider(L["OPT_ALERT_SECONDS"] or "Alert seconds before landing", -400, "alertSeconds", 3, 30, 1, 10, function() end, true)
 
 -- Style picker (button grid) ---------------------------------------------------
 local styleLabel = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-styleLabel:SetPoint("TOPLEFT", 16, -325)
+styleLabel:SetPoint("TOPLEFT", 330, -60)
 styleLabel:SetText(L["OPT_STYLE"] or "Bar style")
 
 local styleButtons = {}
@@ -125,11 +129,11 @@ end
 
 if FTT.BarStyles and FTT.BarStyles.GetStyleList then
     for i, style in ipairs(FTT.BarStyles:GetStyleList()) do
-        local col = (i - 1) % 5
-        local row = math.floor((i - 1) / 5)
+        local col = (i - 1) % 2
+        local row = math.floor((i - 1) / 2)
         local b = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
         b:SetSize(96, 22)
-        b:SetPoint("TOPLEFT", 16 + col * 100, -347 - row * 26)
+        b:SetPoint("TOPLEFT", 330 + col * 100, -82 - row * 26)
         b:SetText(style.name)
         b.key = style.key
         b:SetScript("OnClick", function(self)
@@ -152,9 +156,9 @@ local function MakeButton(labelText, x, y, onClick)
     return b
 end
 
-MakeButton(L["OPT_PREVIEW"] or "Preview bar (2 min)", 16, -420, StartPreview)
+MakeButton(L["OPT_PREVIEW"] or "Preview bar (2 min)", 330, -230, StartPreview)
 
-MakeButton(L["OPT_RESET_POS"] or "Reset position", 216, -420, function()
+MakeButton(L["OPT_RESET_POS"] or "Reset position", 330, -262, function()
     local f = FTT.timerFrame
     f:ClearAllPoints()
     f:SetPoint("CENTER", 0, 200)
@@ -163,9 +167,13 @@ MakeButton(L["OPT_RESET_POS"] or "Reset position", 216, -420, function()
     Print(L["POSITION_RESET"] or "Position reset")
 end)
 
-MakeButton(L["OPT_CLEAR_TIMES"] or "Clear learned times", 16, -452, function()
+MakeButton(L["OPT_CLEAR_TIMES"] or "Clear learned times", 330, -294, function()
     FlyTravelTimesDB.learned = {}
     Print(L["TIMES_RESET"] or "Learned flight times cleared")
+end)
+
+MakeButton(L["OPT_TEST_ALERT"] or "Test alert", 330, -326, function()
+    FTT.FireLandingAlert(FlyTravelTimesDB.alertSeconds or 10)
 end)
 
 -- Sync widgets with the saved variables whenever the panel is shown ------------

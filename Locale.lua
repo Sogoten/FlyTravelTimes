@@ -42,6 +42,7 @@ FTT.L = {
 
     -- Learned flight times
     ["FLIGHT_LEARNED"] = "Learned flight time: %s > %s = %s",
+    ["UPDATE_AVAILABLE"] = "Version %s is available (you have %s). Update on CurseForge.",
     ["CMD_RESETTIMES"] = "/ftt resettimes - Clear learned flight times",
     ["TIMES_RESET"] = "Learned flight times cleared",
 }
@@ -64,6 +65,7 @@ if locale == "deDE" then
     FTT.L["CMD_RESET"] = "/ftt reset - Position zurücksetzen"
     FTT.L["CMD_HELP"] = "Ziehe die Leiste, um sie zu verschieben"
     FTT.L["FLIGHT_LEARNED"] = "Flugzeit gelernt: %s > %s = %s"
+    FTT.L["UPDATE_AVAILABLE"] = "Version %s ist verfügbar (du hast %s). Aktualisiere auf CurseForge."
     FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - Gelernte Flugzeiten löschen"
     FTT.L["TIMES_RESET"] = "Gelernte Flugzeiten gelöscht"
 
@@ -85,6 +87,7 @@ elseif locale == "frFR" then
     FTT.L["CMD_RESET"] = "/ftt reset - Réinitialiser la position"
     FTT.L["CMD_HELP"] = "Faites glisser la barre pour la déplacer"
     FTT.L["FLIGHT_LEARNED"] = "Temps de vol enregistré : %s > %s = %s"
+    FTT.L["UPDATE_AVAILABLE"] = "La version %s est disponible (vous avez la %s). Mettez à jour sur CurseForge."
     FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - Effacer les temps de vol enregistrés"
     FTT.L["TIMES_RESET"] = "Temps de vol enregistrés effacés"
 
@@ -106,6 +109,7 @@ elseif locale == "esES" or locale == "esMX" then
     FTT.L["CMD_RESET"] = "/ftt reset - Restablecer posición"
     FTT.L["CMD_HELP"] = "Arrastra la barra para moverla"
     FTT.L["FLIGHT_LEARNED"] = "Tiempo de vuelo aprendido: %s > %s = %s"
+    FTT.L["UPDATE_AVAILABLE"] = "La versión %s está disponible (tienes la %s). Actualiza en CurseForge."
     FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - Borrar tiempos de vuelo aprendidos"
     FTT.L["TIMES_RESET"] = "Tiempos de vuelo aprendidos borrados"
 
@@ -127,6 +131,7 @@ elseif locale == "ruRU" then
     FTT.L["CMD_RESET"] = "/ftt reset - Сбросить позицию"
     FTT.L["CMD_HELP"] = "Перетащите панель, чтобы переместить её"
     FTT.L["FLIGHT_LEARNED"] = "Время полёта сохранено: %s > %s = %s"
+    FTT.L["UPDATE_AVAILABLE"] = "Доступна версия %s (у вас %s). Обновите на CurseForge."
     FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - Очистить сохранённое время полётов"
     FTT.L["TIMES_RESET"] = "Сохранённое время полётов очищено"
 
@@ -148,6 +153,7 @@ elseif locale == "zhCN" then
     FTT.L["CMD_RESET"] = "/ftt reset - 重置位置"
     FTT.L["CMD_HELP"] = "拖动条以移动位置"
     FTT.L["FLIGHT_LEARNED"] = "已记录飞行时间：%s > %s = %s"
+    FTT.L["UPDATE_AVAILABLE"] = "有新版本 %s 可用（当前版本 %s）。请在 CurseForge 更新。"
     FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - 清除已记录的飞行时间"
     FTT.L["TIMES_RESET"] = "已清除记录的飞行时间"
 
@@ -169,6 +175,7 @@ elseif locale == "zhTW" then
     FTT.L["CMD_RESET"] = "/ftt reset - 重置位置"
     FTT.L["CMD_HELP"] = "拖曳時間條以移動位置"
     FTT.L["FLIGHT_LEARNED"] = "已記錄飛行時間：%s > %s = %s"
+    FTT.L["UPDATE_AVAILABLE"] = "有新版本 %s 可用（目前版本 %s）。請至 CurseForge 更新。"
     FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - 清除已記錄的飛行時間"
     FTT.L["TIMES_RESET"] = "已清除記錄的飛行時間"
 
@@ -190,6 +197,7 @@ elseif locale == "elGR" then
     FTT.L["CMD_RESET"] = "/ftt reset - Επαναφορά θέσης μπάρας"
     FTT.L["CMD_HELP"] = "Σύρε τη μπάρα για να τη μετακινήσεις"
     FTT.L["FLIGHT_LEARNED"] = "Καταγράφηκε χρόνος πτήσης: %s > %s = %s"
+    FTT.L["UPDATE_AVAILABLE"] = "Διατίθεται η έκδοση %s (έχεις την %s). Ενημέρωσε από το CurseForge."
     FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - Διαγραφή καταγεγραμμένων χρόνων πτήσης"
     FTT.L["TIMES_RESET"] = "Οι καταγεγραμμένοι χρόνοι πτήσης διαγράφηκαν"
 end
@@ -313,6 +321,126 @@ do
             ["OPT_PREVIEW"] = "Δοκιμή μπάρας (2 λεπτά)",
             ["OPT_RESET_POS"] = "Επαναφορά θέσης",
             ["OPT_CLEAR_TIMES"] = "Διαγραφή μαθημένων χρόνων",
+        },
+    }
+    translations["esMX"] = translations["esES"]
+
+    local t = translations[locale]
+    if t then
+        for k, v in pairs(t) do FTT.L[k] = v end
+    end
+end
+
+-- Landing alert / bar text strings (English defaults, then per-locale overrides)
+do
+    local defaults = {
+        ["REMAINING_NOPCT"] = "%s remaining",
+        ["ARRIVES"] = "Arrives %s",
+        ["LANDING_SOON"] = "Landing in %d seconds!",
+        ["ALERT_ON"] = "Landing alert enabled",
+        ["ALERT_OFF"] = "Landing alert disabled",
+        ["CMD_ALERT"] = "/ftt alert - Toggle landing alert",
+        ["OPT_ALERT"] = "Landing alert (sound + taskbar flash)",
+        ["OPT_ALERT_SECONDS"] = "Alert seconds before landing",
+        ["OPT_SHOW_PERCENT"] = "Show percentage on bar",
+        ["OPT_SHOW_ARRIVAL"] = "Show arrival time (clock)",
+        ["OPT_TEST_ALERT"] = "Test alert",
+    }
+    for k, v in pairs(defaults) do
+        if FTT.L[k] == nil then FTT.L[k] = v end
+    end
+
+    local translations = {
+        ["deDE"] = {
+            ["REMAINING_NOPCT"] = "%s verbleibend",
+            ["ARRIVES"] = "Ankunft %s",
+            ["LANDING_SOON"] = "Landung in %d Sekunden!",
+            ["ALERT_ON"] = "Landewarnung aktiviert",
+            ["ALERT_OFF"] = "Landewarnung deaktiviert",
+            ["CMD_ALERT"] = "/ftt alert - Landewarnung umschalten",
+            ["OPT_ALERT"] = "Landewarnung (Ton + Taskleisten-Blinken)",
+            ["OPT_ALERT_SECONDS"] = "Sekunden vor der Landung",
+            ["OPT_SHOW_PERCENT"] = "Prozentanzeige auf der Leiste",
+            ["OPT_SHOW_ARRIVAL"] = "Ankunftszeit anzeigen (Uhrzeit)",
+            ["OPT_TEST_ALERT"] = "Warnung testen",
+        },
+        ["frFR"] = {
+            ["REMAINING_NOPCT"] = "%s restant",
+            ["ARRIVES"] = "Arrivée %s",
+            ["LANDING_SOON"] = "Atterrissage dans %d secondes !",
+            ["ALERT_ON"] = "Alerte d'atterrissage activée",
+            ["ALERT_OFF"] = "Alerte d'atterrissage désactivée",
+            ["CMD_ALERT"] = "/ftt alert - Basculer l'alerte d'atterrissage",
+            ["OPT_ALERT"] = "Alerte d'atterrissage (son + clignotement)",
+            ["OPT_ALERT_SECONDS"] = "Secondes avant l'atterrissage",
+            ["OPT_SHOW_PERCENT"] = "Afficher le pourcentage sur la barre",
+            ["OPT_SHOW_ARRIVAL"] = "Afficher l'heure d'arrivée",
+            ["OPT_TEST_ALERT"] = "Tester l'alerte",
+        },
+        ["esES"] = {
+            ["REMAINING_NOPCT"] = "%s restante",
+            ["ARRIVES"] = "Llegada %s",
+            ["LANDING_SOON"] = "¡Aterrizaje en %d segundos!",
+            ["ALERT_ON"] = "Alerta de aterrizaje activada",
+            ["ALERT_OFF"] = "Alerta de aterrizaje desactivada",
+            ["CMD_ALERT"] = "/ftt alert - Alternar alerta de aterrizaje",
+            ["OPT_ALERT"] = "Alerta de aterrizaje (sonido + parpadeo)",
+            ["OPT_ALERT_SECONDS"] = "Segundos antes del aterrizaje",
+            ["OPT_SHOW_PERCENT"] = "Mostrar porcentaje en la barra",
+            ["OPT_SHOW_ARRIVAL"] = "Mostrar hora de llegada",
+            ["OPT_TEST_ALERT"] = "Probar alerta",
+        },
+        ["ruRU"] = {
+            ["REMAINING_NOPCT"] = "%s осталось",
+            ["ARRIVES"] = "Прибытие %s",
+            ["LANDING_SOON"] = "Посадка через %d сек.!",
+            ["ALERT_ON"] = "Оповещение о посадке включено",
+            ["ALERT_OFF"] = "Оповещение о посадке выключено",
+            ["CMD_ALERT"] = "/ftt alert - Переключить оповещение о посадке",
+            ["OPT_ALERT"] = "Оповещение о посадке (звук + мигание)",
+            ["OPT_ALERT_SECONDS"] = "Секунд до посадки",
+            ["OPT_SHOW_PERCENT"] = "Показывать проценты на панели",
+            ["OPT_SHOW_ARRIVAL"] = "Показывать время прибытия",
+            ["OPT_TEST_ALERT"] = "Проверить оповещение",
+        },
+        ["zhCN"] = {
+            ["REMAINING_NOPCT"] = "剩余 %s",
+            ["ARRIVES"] = "到达 %s",
+            ["LANDING_SOON"] = "%d秒后降落！",
+            ["ALERT_ON"] = "降落提醒已启用",
+            ["ALERT_OFF"] = "降落提醒已禁用",
+            ["CMD_ALERT"] = "/ftt alert - 切换降落提醒",
+            ["OPT_ALERT"] = "降落提醒（声音 + 任务栏闪烁）",
+            ["OPT_ALERT_SECONDS"] = "降落前提醒秒数",
+            ["OPT_SHOW_PERCENT"] = "在时间条上显示百分比",
+            ["OPT_SHOW_ARRIVAL"] = "显示到达时间（时钟）",
+            ["OPT_TEST_ALERT"] = "测试提醒",
+        },
+        ["zhTW"] = {
+            ["REMAINING_NOPCT"] = "剩餘 %s",
+            ["ARRIVES"] = "抵達 %s",
+            ["LANDING_SOON"] = "%d秒後降落！",
+            ["ALERT_ON"] = "降落提醒已啟用",
+            ["ALERT_OFF"] = "降落提醒已停用",
+            ["CMD_ALERT"] = "/ftt alert - 切換降落提醒",
+            ["OPT_ALERT"] = "降落提醒（聲音 + 工作列閃爍）",
+            ["OPT_ALERT_SECONDS"] = "降落前提醒秒數",
+            ["OPT_SHOW_PERCENT"] = "在時間條上顯示百分比",
+            ["OPT_SHOW_ARRIVAL"] = "顯示抵達時間（時鐘）",
+            ["OPT_TEST_ALERT"] = "測試提醒",
+        },
+        ["elGR"] = {
+            ["REMAINING_NOPCT"] = "%s απομένουν",
+            ["ARRIVES"] = "Άφιξη %s",
+            ["LANDING_SOON"] = "Προσγείωση σε %d δευτερόλεπτα!",
+            ["ALERT_ON"] = "Ειδοποίηση προσγείωσης ενεργοποιημένη",
+            ["ALERT_OFF"] = "Ειδοποίηση προσγείωσης απενεργοποιημένη",
+            ["CMD_ALERT"] = "/ftt alert - Εναλλαγή ειδοποίησης προσγείωσης",
+            ["OPT_ALERT"] = "Ειδοποίηση προσγείωσης (ήχος + αναλαμπή)",
+            ["OPT_ALERT_SECONDS"] = "Δευτερόλεπτα πριν την προσγείωση",
+            ["OPT_SHOW_PERCENT"] = "Εμφάνιση ποσοστού στη μπάρα",
+            ["OPT_SHOW_ARRIVAL"] = "Εμφάνιση ώρας άφιξης",
+            ["OPT_TEST_ALERT"] = "Δοκιμή ειδοποίησης",
         },
     }
     translations["esMX"] = translations["esES"]

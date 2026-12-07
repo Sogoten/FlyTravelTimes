@@ -16,6 +16,10 @@ local DEFAULTS = {
     fontSize = 13,        -- Font size for bar text
     barLocked = false,    -- Whether the bar is locked in place
     learned = {},         -- Flight times measured in-game for routes missing from FlightData
+    landingAlert = true,  -- Sound + taskbar flash shortly before landing
+    alertSeconds = 10,    -- How many seconds before landing the alert fires
+    showPercent = true,   -- Show percentage on the bar text
+    showArrival = false,  -- Show arrival clock time on the bar text
 }
 
 FlyTravelTimesDB = FlyTravelTimesDB or {}
@@ -37,6 +41,7 @@ local learnFrom, learnTo, learnStart = nil, nil, nil
 local learnExpected = nil -- duration the timer used for this flight (nil = unknown route)
 local LEARN_MIN_SECONDS = 10
 local LEARN_ANNOUNCE_DIFF = 3 -- seconds
+local LEARN_SAME_SECONDS = 2   -- measured within this of the database = same time, keep the database
 
 local function LearnKey(a, b)
     return tostring(a) .. ">" .. tostring(b)
@@ -46,10 +51,11 @@ end
 local function GetGameVersion()
     local _, _, _, tocversion = GetBuildInfo()
 
-    -- WoW Forever (1.60.x, Interface 16xxx): Vanilla-based, use the CLASSIC DB.
+    -- WoW Forever (1.60.x, Interface 16xxx): own FOREVER table first, CLASSIC as fallback.
     -- Classic Era is 11508, so this range doesn't collide.
-    if tocversion >= 16000 and tocversion < 20000 then
-        return "CLASSIC"
+    if (WOW_PROJECT_CAMELOT and WOW_PROJECT_ID == WOW_PROJECT_CAMELOT)
+        or (tocversion >= 16000 and tocversion < 20000) then
+        return "FOREVER"
     end
 
     if tocversion >= 90000 then
@@ -92,14 +98,30 @@ local NODE_ALIASES = {
     ["Moonglade"] = "Nighthaven, Moonglade", -- WoW Forever
 }
 
--- Get flight time between two nodes BY NAME
-function FTT:GetFlightTime(fromName, toName)
+-- FOREVER table keys have no ", Zone" suffix; Forever calls the Moonglade node "Nighthaven"
+local BARE_ALIASES = {
+    ["Nighthaven"] = "Moonglade",
+}
+
+local function BareName(name)
+    local bare = StripZoneSuffix(name)
+    return BARE_ALIASES[bare] or bare
+end
+
+local function GetPair(tbl, a, b)
+    local row = tbl and tbl[a]
+    return row and row[b] or nil
+end
+
+-- Get flight time between two nodes BY NAME.
+-- ignoreLearned = true returns the database value only (used to compare live measurements).
+function FTT:GetFlightTime(fromName, toName, ignoreLearned)
     local rawFrom, rawTo = fromName, toName
 
     -- Measured in-game time for this exact direction wins over the database
     -- (the DB is not always symmetric: A>B and B>A can differ by ~20s)
     local learned = FlyTravelTimesDB.learned
-    if learned and learned[LearnKey(rawFrom, rawTo)] then
+    if not ignoreLearned and learned and learned[LearnKey(rawFrom, rawTo)] then
         return learned[LearnKey(rawFrom, rawTo)]
     end
     -- Translate localized node names to English before lookup
@@ -109,42 +131,42 @@ function FTT:GetFlightTime(fromName, toName)
     toName = NODE_ALIASES[toName] or toName
     local version = GetGameVersion()
     local faction = GetPlayerFaction()
-    
-    if not self.FlightDB or not self.FlightDB[version] then
-        return nil
-    end
-    
-    local versionDB = self.FlightDB[version]
-    if not versionDB[faction] then
-        return nil
-    end
-    
-    -- Direct lookup by name
-    if versionDB[faction][fromName] and versionDB[faction][fromName][toName] then
-        return versionDB[faction][fromName][toName]
-    end
-    
-    -- Try reverse
-    if versionDB[faction][toName] and versionDB[faction][toName][fromName] then
-        return versionDB[faction][toName][fromName]
-    end
 
-    -- Retail returns "NodeName, ZoneName" - try stripping the zone suffix
-    local fromStripped = StripZoneSuffix(fromName)
-    local toStripped = StripZoneSuffix(toName)
-
-    if fromStripped ~= fromName or toStripped ~= toName then
-        if versionDB[faction][fromStripped] and versionDB[faction][fromStripped][toStripped] then
-            return versionDB[faction][fromStripped][toStripped]
+    local db = self.FlightDB
+    if db then
+        -- Sources in priority order, each with the name pairs to try
+        -- (Retail returns "NodeName, ZoneName" - also try without the zone suffix)
+        local fromStripped, toStripped = StripZoneSuffix(fromName), StripZoneSuffix(toName)
+        local sources = {}
+        if version == "FOREVER" and db.FOREVER and db.FOREVER[faction] then
+            sources[#sources + 1] = { db.FOREVER[faction], { { BareName(fromName), BareName(toName) } } }
         end
-        -- Try reverse
-        if versionDB[faction][toStripped] and versionDB[faction][toStripped][fromStripped] then
-            return versionDB[faction][toStripped][fromStripped]
+        local fullVersion = (version == "FOREVER") and "CLASSIC" or version
+        if db[fullVersion] and db[fullVersion][faction] then
+            local pairs_ = { { fromName, toName } }
+            if fromStripped ~= fromName or toStripped ~= toName then
+                pairs_[#pairs_ + 1] = { fromStripped, toStripped }
+            end
+            sources[#sources + 1] = { db[fullVersion][faction], pairs_ }
+        end
+
+        -- Direct direction in every source first, then the reverse direction
+        for _, src in ipairs(sources) do
+            for _, n in ipairs(src[2]) do
+                local t = GetPair(src[1], n[1], n[2])
+                if t then return t end
+            end
+        end
+        for _, src in ipairs(sources) do
+            for _, n in ipairs(src[2]) do
+                local t = GetPair(src[1], n[2], n[1])
+                if t then return t end
+            end
         end
     end
 
     -- Fallback: flight times measured in-game (routes missing from FlightData)
-    if learned then
+    if not ignoreLearned and learned then
         return learned[LearnKey(rawTo, rawFrom)]
     end
 
@@ -259,12 +281,42 @@ timerFrame.bar.spark:SetTexture("Interface\\CastingBar\\UI-CastingBar-Spark")
 timerFrame.bar.spark:SetBlendMode("ADD")
 timerFrame.bar.spark:SetSize(20, timerFrame.bar:GetHeight() * 2.5)
 
+-- Bar text (remaining time, optional percentage, optional arrival clock time)
+local function BuildBarText(remaining, percentage)
+    local L = FTT.L or {}
+    local text
+    if FlyTravelTimesDB.showPercent ~= false then
+        text = string.format(L["REMAINING"] or "%s remaining (%d%%)", FormatTime(remaining), percentage)
+    else
+        text = string.format(L["REMAINING_NOPCT"] or "%s remaining", FormatTime(remaining))
+    end
+    if FlyTravelTimesDB.showArrival then
+        local arrival = date("%H:%M", math.floor(time() + remaining))
+        text = text .. "  |  " .. string.format(L["ARRIVES"] or "Arrives %s", arrival)
+    end
+    return text
+end
+
+-- Landing alert: sound + taskbar flash + chat line
+local alertFired = false
+
+local function FireLandingAlert(seconds)
+    local L = FTT.L or {}
+    local sound = (SOUNDKIT and SOUNDKIT.READY_CHECK) or 8960
+    if PlaySound then pcall(PlaySound, sound, "Master") end
+    if FlashClientIcon then pcall(FlashClientIcon) end
+    print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
+        string.format(L["LANDING_SOON"] or "Landing in %d seconds!", math.floor(seconds or 0))))
+end
+FTT.FireLandingAlert = FireLandingAlert
+
 -- Start flight timer
 function FTT:StartFlightTimer(duration, fromNode, toNode)
     if not FlyTravelTimesDB.enabled then return end
     
     flightStartTime = GetTime()
     flightDuration = duration
+    alertFired = false
     sourceNode = fromNode
     destNode = toNode
     
@@ -284,6 +336,7 @@ end
 
 -- Stop flight timer
 function FTT:StopFlightTimer()
+    alertFired = false
     flightStartTime = nil
     flightDuration = nil
     sourceNode = nil
@@ -310,7 +363,7 @@ timerFrame:SetScript("OnUpdate", function(self, elapsed)
             -- Still flying (estimate was too short): keep the bar full until control is regained
             local L = FTT.L or {}
             self.bar:SetValue(flightDuration)
-            self.text:SetText(string.format(L["REMAINING"] or "%s remaining (%d%%)", FormatTime(0), 100))
+            self.text:SetText(BuildBarText(0, 100))
             self.bar.spark:SetPoint("CENTER", self.bar, "RIGHT", 0, 0)
         else
             FTT:StopFlightTimer()
@@ -318,13 +371,22 @@ timerFrame:SetScript("OnUpdate", function(self, elapsed)
         return
     end
     
+    -- Landing alert (only for flights longer than the alert window)
+    if not alertFired and FlyTravelTimesDB.landingAlert then
+        local window = FlyTravelTimesDB.alertSeconds or 10
+        if flightDuration > window and remaining <= window then
+            alertFired = true
+            FireLandingAlert(remaining)
+        end
+    end
+
     -- Update bar
     self.bar:SetValue(elapsedTime)
     
     -- Update text
     local percentage = (elapsedTime / flightDuration) * 100
     local L = FTT.L or {}
-    self.text:SetText(string.format(L["REMAINING"] or "%s remaining (%d%%)", FormatTime(remaining), percentage))
+    self.text:SetText(BuildBarText(remaining, percentage))
     
     -- Update spark position
     local progress = elapsedTime / flightDuration
@@ -339,6 +401,23 @@ eventFrame:RegisterEvent("TAXIMAP_CLOSED")
 eventFrame:RegisterEvent("PLAYER_CONTROL_LOST")
 eventFrame:RegisterEvent("PLAYER_CONTROL_GAINED")
 eventFrame:RegisterEvent("ADDON_LOADED")
+
+-- True unless we clearly landed in a different zone than the destination node
+-- ("Name, Zone" node names). Used to skip learning partial legs of multi-stop flights.
+local function LandedNearDestination(destName)
+    local suffix = destName and destName:match(",%s*(.+)$")
+    if not suffix or not GetZoneText then return true end
+    suffix = suffix:lower()
+    local zones = { (GetZoneText() or ""):lower() }
+    if GetRealZoneText then zones[#zones + 1] = (GetRealZoneText() or ""):lower() end
+    for _, zone in ipairs(zones) do
+        if zone ~= "" and (zone:sub(1, #suffix) == suffix or suffix:sub(1, #zone) == zone) then
+            return true
+        end
+    end
+    -- No zone information at all: do not block learning
+    return zones[1] == "" and (zones[2] or "") == ""
+end
 
 local lastTaxiNodeName = nil
 local selectedDestinationName = nil
@@ -414,25 +493,33 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
             FTT:StopFlightTimer()
         end
         if learnStart and learnFrom and learnTo then
+            local cFrom, cTo, cExpected = learnFrom, learnTo, learnExpected
             local measured = math.floor(GetTime() - learnStart + 0.5)
-            -- Ignore bogus measurements (interrupted flights): must be >= 10s and,
-            -- if we had an estimate, within 50%..200% of it
-            local plausible = measured >= LEARN_MIN_SECONDS
-            if plausible and learnExpected then
-                plausible = measured >= learnExpected * 0.5 and measured <= learnExpected * 2
-            end
-            if plausible then
-                FlyTravelTimesDB.learned = FlyTravelTimesDB.learned or {}
-                local key = LearnKey(learnFrom, learnTo)
-                local previous = FlyTravelTimesDB.learned[key] or learnExpected
-                FlyTravelTimesDB.learned[key] = measured
-                -- Only announce when it is new or differs noticeably from what we had
-                if not previous or math.abs(previous - measured) >= LEARN_ANNOUNCE_DIFF then
-                    local L = FTT.L or {}
-                    print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
-                        string.format(L["FLIGHT_LEARNED"] or "Learned flight time: %s > %s = %s",
-                            learnFrom, learnTo, FormatTime(measured))))
-                end
+            -- Only ignore really short measurements. A live time that differs a lot from the
+            -- database is exactly what we want to catch, so there is no upper/lower ratio limit.
+            if measured >= LEARN_MIN_SECONDS then
+                -- Wait a moment so the zone text is settled, then make sure we really
+                -- landed at the chosen destination (not at an intermediate stop)
+                C_Timer.After(0.5, function()
+                    if not LandedNearDestination(cTo) then return end
+                    FlyTravelTimesDB.learned = FlyTravelTimesDB.learned or {}
+                    local key = LearnKey(cFrom, cTo)
+                    local dbTime = FTT:GetFlightTime(cFrom, cTo, true)
+                    if dbTime and math.abs(dbTime - measured) <= LEARN_SAME_SECONDS then
+                        -- Same as the database: nothing to remember (drop an older, different measurement)
+                        FlyTravelTimesDB.learned[key] = nil
+                        return
+                    end
+                    local previous = FlyTravelTimesDB.learned[key] or cExpected
+                    FlyTravelTimesDB.learned[key] = measured
+                    -- Only announce when it is new or differs noticeably from what we had
+                    if not previous or math.abs(previous - measured) >= LEARN_ANNOUNCE_DIFF then
+                        local L = FTT.L or {}
+                        print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
+                            string.format(L["FLIGHT_LEARNED"] or "Learned flight time: %s > %s = %s",
+                                cFrom, cTo, FormatTime(measured))))
+                    end
+                end)
             end
         end
         learnFrom, learnTo, learnStart, learnExpected = nil, nil, nil, nil
@@ -550,6 +637,11 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
             FTT:OpenOptions()
         end
 
+    elseif msg == "alert" then
+        FlyTravelTimesDB.landingAlert = not FlyTravelTimesDB.landingAlert
+        print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
+            FlyTravelTimesDB.landingAlert and (L["ALERT_ON"] or "Landing alert enabled") or (L["ALERT_OFF"] or "Landing alert disabled")))
+
     elseif msg == "resettimes" then
         FlyTravelTimesDB.learned = {}
         print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
@@ -576,6 +668,7 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
     else
         print(string.format("|cff00ff00%s|r %s", L["ADDON_NAME"] or "FlyTravelTimes", L["CMD_HEADER"] or "commands:"))
         print("  " .. (L["CMD_CONFIG"] or "/ftt config - Open the options panel"))
+        print("  " .. (L["CMD_ALERT"] or "/ftt alert - Toggle landing alert"))
         print("  " .. (L["CMD_TOGGLE"] or "/ftt toggle - Enable/disable addon"))
         print("  " .. (L["CMD_ESTIMATE"] or "/ftt estimate - Toggle estimate messages"))
         print("  " .. (L["CMD_TEST"] or "/ftt test - Test the timer bar"))
@@ -588,3 +681,102 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
         print("  " .. (L["CMD_HELP"] or "Drag the bar to move it"))
     end
 end
+
+-- ---------------------------------------------------------------------------
+-- Update notice: addons of different players tell each other their version.
+-- When someone runs a newer FlyTravelTimes you get a one-time chat message.
+-- ---------------------------------------------------------------------------
+local VERSION_PREFIX = "FlyTravelTimes"
+
+local function GetMyVersion()
+    local getMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+    return getMeta and getMeta("FlyTravelTimes", "Version") or nil
+end
+
+-- "1.2.10" -> {1, 2, 10}
+local function ParseVersion(v)
+    local parts = {}
+    for n in tostring(v or ""):gmatch("%d+") do
+        parts[#parts + 1] = tonumber(n)
+    end
+    return parts
+end
+
+-- true when version a is newer than version b
+local function IsNewerVersion(a, b)
+    local x, y = ParseVersion(a), ParseVersion(b)
+    if #x == 0 then return false end
+    for i = 1, math.max(#x, #y) do
+        local p, q = x[i] or 0, y[i] or 0
+        if p ~= q then return p > q end
+    end
+    return false
+end
+
+local function SendVersion(kind, channel, target)
+    local version = GetMyVersion()
+    if not version or not C_ChatInfo or not C_ChatInfo.SendAddonMessage then return end
+    pcall(C_ChatInfo.SendAddonMessage, VERSION_PREFIX, kind .. ":" .. version, channel, target)
+end
+
+local function BroadcastVersion()
+    if IsInGuild and IsInGuild() then
+        SendVersion("V", "GUILD")
+    end
+    if IsInRaid and IsInRaid() then
+        SendVersion("V", "RAID")
+    elseif IsInGroup and IsInGroup() then
+        SendVersion("V", (LE_PARTY_CATEGORY_INSTANCE and IsInGroup(LE_PARTY_CATEGORY_INSTANCE)) and "INSTANCE_CHAT" or "PARTY")
+    end
+end
+
+local versionFrame = CreateFrame("Frame")
+versionFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
+versionFrame:RegisterEvent("GROUP_ROSTER_UPDATE")
+versionFrame:RegisterEvent("CHAT_MSG_ADDON")
+
+if C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then
+    C_ChatInfo.RegisterAddonMessagePrefix(VERSION_PREFIX)
+elseif RegisterAddonMessagePrefix then
+    RegisterAddonMessagePrefix(VERSION_PREFIX)
+end
+
+local broadcastPending = false
+local function ScheduleBroadcast(delay)
+    if broadcastPending then return end
+    broadcastPending = true
+    C_Timer.After(delay, function()
+        broadcastPending = false
+        BroadcastVersion()
+    end)
+end
+
+versionFrame:SetScript("OnEvent", function(self, event, ...)
+    if event == "PLAYER_ENTERING_WORLD" then
+        ScheduleBroadcast(10)
+    elseif event == "GROUP_ROSTER_UPDATE" then
+        ScheduleBroadcast(5)
+    elseif event == "CHAT_MSG_ADDON" then
+        local prefix, message, channel, sender = ...
+        if prefix ~= VERSION_PREFIX or type(message) ~= "string" then return end
+        local kind, remote = message:match("^(%a):(.+)$")
+        if not remote then return end
+        local mine = GetMyVersion()
+        if not mine then return end
+
+        if IsNewerVersion(remote, mine) then
+            -- Tell the player once per newer version
+            local seen = FlyTravelTimesDB.updateNoticeVersion
+            if not seen or IsNewerVersion(remote, seen) then
+                FlyTravelTimesDB.updateNoticeVersion = remote
+                local L = FTT.L or {}
+                print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
+                    string.format(L["UPDATE_AVAILABLE"] or "Version %s is available (you have %s). Update on CurseForge.", remote, mine)))
+            end
+        elseif kind == "V" and IsNewerVersion(mine, remote) and sender then
+            -- The other player is behind: answer once so they hear about our version
+            -- (kind "R" never triggers a reply, so this cannot loop)
+            SendVersion("R", "WHISPER", sender)
+        end
+    end
+end)

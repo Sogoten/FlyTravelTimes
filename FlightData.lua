@@ -38,6 +38,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["The Sepulcher, Silverpine Forest"] = 882,
             ["Thorium Point, Searing Gorge"] = 462,
             ["Undercity, Tirisfal"] = 903,
+            ["Rog'mar, Riverglades"] = 436,
         },
         ["Brackenwall Village, Dustwallow Marsh"] = {
             ["Bloodvenom Post, Felwood"] = 415,
@@ -155,6 +156,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["The Sepulcher, Silverpine Forest"] = 576,
             ["Thorium Point, Searing Gorge"] = 72,
             ["Undercity, Tirisfal"] = 597,
+            ["Rog'mar, Riverglades"] = 141,
         },
         ["Freewind Post, Thousand Needles"] = {
             ["Brackenwall Village, Dustwallow Marsh"] = 315,
@@ -205,6 +207,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["The Sepulcher, Silverpine Forest"] = 802,
             ["Thorium Point, Searing Gorge"] = 382,
             ["Undercity, Tirisfal"] = 823,
+            ["Rog'mar, Riverglades"] = 375,
         },
         ["Hammerfall, Arathi"] = {
             ["Booty Bay, Stranglethorn"] = 651,
@@ -231,6 +234,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["The Sepulcher, Silverpine Forest"] = 477,
             ["Thorium Point, Searing Gorge"] = 56,
             ["Undercity, Tirisfal"] = 497,
+            ["Rog'mar, Riverglades"] = 128,
         },
         ["Light's Hope Chapel, Eastern Plaguelands"] = {
             ["Booty Bay, Stranglethorn"] = 884,
@@ -334,6 +338,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["The Sepulcher, Silverpine Forest"] = 257,
             ["Thorium Point, Searing Gorge"] = 407,
             ["Undercity, Tirisfal"] = 284,
+            ["Rog'mar, Riverglades"] = 418,
         },
         ["Shadowprey Village, Desolace"] = {
             ["Bloodvenom Post, Felwood"] = 590,
@@ -387,6 +392,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["The Sepulcher, Silverpine Forest"] = 761,
             ["Thorium Point, Searing Gorge"] = 267,
             ["Undercity, Tirisfal"] = 782,
+            ["Rog'mar, Riverglades"] = 170,
         },
         ["Sun Rock Retreat, Stonetalon Mountains"] = {
             ["Bloodvenom Post, Felwood"] = 403,
@@ -477,6 +483,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["Tarren Mill, Hillsbrad"] = 141,
             ["The Sepulcher, Silverpine Forest"] = 106,
             ["Thorium Point, Searing Gorge"] = 543,
+            ["Rog'mar, Riverglades"] = 583,
         },
         ["Valormok, Azshara"] = {
             ["Bloodvenom Post, Felwood"] = 232,
@@ -513,6 +520,18 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["Thunder Bluff, Mulgore"] = 410,
             ["Valormok, Azshara"] = 256,
         },
+        ["Rog'mar, Riverglades"] = {
+            ["The Sepulcher, Silverpine Forest"] = 518,
+            ["Booty Bay, Stranglethorn"] = 414,
+            ["Flame Crest, Burning Steppes"] = 141,
+            ["Grom'gol, Stranglethorn"] = 342,
+            ["Hammerfall, Arathi"] = 328,
+            ["Kargath, Badlands"] = 120,
+            ["Revantusk Village, The Hinterlands"] = 418,
+            ["Stonard, Swamp of Sorrows"] = 154,
+            ["Tarren Mill, Hillsbrad"] = 444,
+            ["Undercity, Tirisfal"] = 582,
+        },
     },
     ["Alliance"] = {
         ["Aerie Peak, The Hinterlands"] = {
@@ -528,6 +547,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["Southshore, Hillsbrad"] = 68,
             ["Stormwind, Elwynn"] = 429,
             ["Thelsamar, Loch Modan"] = 245,
+            ["Farholde Keep, Riverglades"] = 429,
         },
         ["Astranaar, Ashenvale"] = {
             ["Auberdine, Darkshore"] = 148,
@@ -561,6 +581,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["Nethergarde Keep, Blasted Lands"] = 266,
             ["Refuge Pointe, Arathi"] = 655,
             ["Southshore, Hillsbrad"] = 649,
+            ["Farholde Keep, Riverglades"] = 362,
         },
         ["Cenarion Hold, Silithus"] = {
             ["Feathermoon, Feralas"] = 175,
@@ -597,6 +618,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["Stormwind, Elwynn"] = 88,
             ["Thelsamar, Loch Modan"] = 391,
             ["Thorium Point, Searing Gorge"] = 212,
+            ["Farholde Keep, Riverglades"] = 191,
         },
         ["Everlook, Winterspring"] = {
             ["Astranaar, Ashenvale"] = 327,
@@ -655,6 +677,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["Stormwind, Elwynn"] = 210,
             ["Thelsamar, Loch Modan"] = 101,
             ["Thorium Point, Searing Gorge"] = 87,
+            ["Farholde Keep, Riverglades"] = 282,
         },
         ["Lakeshire, Redridge"] = {
             ["Booty Bay, Stranglethorn"] = 227,
@@ -667,6 +690,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["Stormwind, Elwynn"] = 113,
             ["Thelsamar, Loch Modan"] = 415,
             ["Thorium Point, Searing Gorge"] = 153,
+            ["Farholde Keep, Riverglades"] = 132,
         },
         ["Light's Hope Chapel, Eastern Plaguelands"] = {
             ["Aerie Peak, The Hinterlands"] = 163,
@@ -734,6 +758,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["Morgan's Vigil, Burning Steppes"] = 207,
             ["Stormwind, Elwynn"] = 189,
             ["Thorium Point, Searing Gorge"] = 300,
+            ["Farholde Keep, Riverglades"] = 281,
         },
         ["Nighthaven, Moonglade"] = {
             ["Astranaar, Ashenvale"] = 318,
@@ -826,6 +851,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["Sentinel Hill, Westfall"] = 430,
             ["Stormwind, Elwynn"] = 367,
             ["Thelsamar, Loch Modan"] = 244,
+            ["Farholde Keep, Riverglades"] = 428,
         },
         ["Stonetalon Peak, Stonetalon Mountains"] = {
             ["Astranaar, Ashenvale"] = 154,
@@ -850,6 +876,7 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["Southshore, Hillsbrad"] = 443,
             ["Thelsamar, Loch Modan"] = 317,
             ["Thorium Point, Searing Gorge"] = 247,
+            ["Farholde Keep, Riverglades"] = 245,
         },
         ["Talonbranch Glade, Felwood"] = {
             ["Astranaar, Ashenvale"] = 363,
@@ -921,6 +948,20 @@ FlyTravelTimes.FlightDB["CLASSIC"] = {
             ["Morgan's Vigil, Burning Steppes"] = 96,
             ["Nethergarde Keep, Blasted Lands"] = 265,
             ["Thelsamar, Loch Modan"] = 152,
+        },
+        ["Farholde Keep, Riverglades"] = {
+            ["Aerie Peak, The Hinterlands"] = 429,
+            ["Booty Bay, Stranglethorn"] = 358,
+            ["Darkshire, Duskwood"] = 191,
+            ["Ironforge, Dun Morogh"] = 282,
+            ["Lakeshire, Redridge"] = 131,
+            ["Menethil Harbor, Wetlands"] = 324,
+            ["Nethergarde Keep, Blasted Lands"] = 281,
+            ["Refuge Pointe, Arathi"] = 335,
+            ["Sentinel Hill, Westfall"] = 264,
+            ["Southshore, Hillsbrad"] = 421,
+            ["Stormwind, Elwynn"] = 243,
+            ["Thelsamar, Loch Modan"] = 173,
         },
     },
 }

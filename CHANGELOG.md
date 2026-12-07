@@ -2,6 +2,22 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.2.1] - 2026-12-07
+
+### Added
+- 🔔 **Landing alert** - Plays a sound, flashes the game icon in the taskbar and prints a chat line a few seconds before you land. Perfect if you alt-tab during long flights. Configurable (3-30 seconds before landing) in the options panel; `/ftt alert` toggles it. Flights shorter than the alert window are skipped.
+- 🕒 **Arrival time** - Optional "Arrives 21:34" (local clock time) on the progress bar.
+- **Percentage toggle** - The percentage on the bar can now be hidden.
+- Options panel: new checkboxes (landing alert, show percentage, show arrival time), an alert seconds slider and a "Test alert" button. Panel now uses a two-column layout.
+- All new texts localized in all 8 languages.
+- 🌲 **WoW Forever: Riverglades flight paths** - Added `Rog'mar, Riverglades` (Horde) and `Farholde Keep, Riverglades` (Alliance) with flight times to and from the Classic network (including Rog'mar > The Sepulcher, timed in game), so these routes show on the first flight and in the taxi map tooltip.
+- 🌲 **WoW Forever flight times from InFlight** - New `FlightDataForever.lua` with the flight times InFlight measured on WoW Forever (about 925 routes for both factions). On Forever these are used first, the old data stays as fallback. This also adds the new Mount Hyjal nodes (Summit of Eternity, Tainted Foothills) and corrects Forever-specific times (e.g. The Sepulcher <> Tarren Mill).
+- 📏 **Live measurement always wins** - Every flight is measured. If the real time differs from the database by more than 2 seconds, the measured time is saved and used from then on (there is no ratio limit anymore, so even big database errors get corrected). If it matches the database, nothing is stored and a previously saved different value is dropped.
+- 🐛 **Smarter flight time learning** - Flights that end at an intermediate stop (different zone than the chosen destination) are no longer saved as learned times, so partial legs can't override the correct time.
+- 🔔 **Update notice** - FlyTravelTimes users in your guild, party or raid tell each other their version. If someone has a newer one you get a one-time chat message "Version X is available (you have Y). Update on CurseForge." Localized in all 8 languages.
+
+---
+
 ## [1.2.0] - 2026-12-05
 
 ### Added
