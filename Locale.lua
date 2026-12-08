@@ -450,3 +450,83 @@ do
         for k, v in pairs(t) do FTT.L[k] = v end
     end
 end
+
+-- 1.2.2 strings: fade animation, time format, texture / font pickers
+do
+    local defaults = {
+        ["OPT_FADE"] = "Fade animation",
+        ["OPT_TIME_FORMAT"] = "Time format",
+        ["OPT_TEXTURE"] = "Bar texture",
+        ["OPT_FONT"] = "Font",
+        ["TIME_MIN"] = "m",
+        ["TIME_SEC"] = "s",
+    }
+    for k, v in pairs(defaults) do
+        if FTT.L[k] == nil then FTT.L[k] = v end
+    end
+
+    local translations = {
+        ["deDE"] = {
+            ["OPT_FADE"] = "Ein-/Ausblenden animieren",
+            ["OPT_TIME_FORMAT"] = "Zeitformat",
+            ["OPT_TEXTURE"] = "Leistentextur",
+            ["OPT_FONT"] = "Schriftart",
+            ["TIME_MIN"] = "Min",
+            ["TIME_SEC"] = "Sek",
+        },
+        ["frFR"] = {
+            ["OPT_FADE"] = "Animation de fondu",
+            ["OPT_TIME_FORMAT"] = "Format de l'heure",
+            ["OPT_TEXTURE"] = "Texture de la barre",
+            ["OPT_FONT"] = "Police",
+            ["TIME_MIN"] = "min",
+            ["TIME_SEC"] = "s",
+        },
+        ["esES"] = {
+            ["OPT_FADE"] = "Animación de desvanecido",
+            ["OPT_TIME_FORMAT"] = "Formato de tiempo",
+            ["OPT_TEXTURE"] = "Textura de la barra",
+            ["OPT_FONT"] = "Fuente",
+            ["TIME_MIN"] = "m",
+            ["TIME_SEC"] = "s",
+        },
+        ["ruRU"] = {
+            ["OPT_FADE"] = "Плавное появление и исчезновение",
+            ["OPT_TIME_FORMAT"] = "Формат времени",
+            ["OPT_TEXTURE"] = "Текстура панели",
+            ["OPT_FONT"] = "Шрифт",
+            ["TIME_MIN"] = "мин",
+            ["TIME_SEC"] = "с",
+        },
+        ["zhCN"] = {
+            ["OPT_FADE"] = "淡入淡出动画",
+            ["OPT_TIME_FORMAT"] = "时间格式",
+            ["OPT_TEXTURE"] = "时间条材质",
+            ["OPT_FONT"] = "字体",
+            ["TIME_MIN"] = "分",
+            ["TIME_SEC"] = "秒",
+        },
+        ["zhTW"] = {
+            ["OPT_FADE"] = "淡入淡出動畫",
+            ["OPT_TIME_FORMAT"] = "時間格式",
+            ["OPT_TEXTURE"] = "時間條材質",
+            ["OPT_FONT"] = "字型",
+            ["TIME_MIN"] = "分",
+            ["TIME_SEC"] = "秒",
+        },
+        ["elGR"] = {
+            ["OPT_FADE"] = "Animation σταδιακής εμφάνισης",
+            ["OPT_TIME_FORMAT"] = "Μορφή χρόνου",
+            ["OPT_TEXTURE"] = "Υφή μπάρας",
+            ["OPT_FONT"] = "Γραμματοσειρά",
+            ["TIME_MIN"] = "λ",
+            ["TIME_SEC"] = "δ",
+        },
+    }
+    translations["esMX"] = translations["esES"]
+
+    local t = translations[locale]
+    if t then
+        for k, v in pairs(t) do FTT.L[k] = v end
+    end
+end

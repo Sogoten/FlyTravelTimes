@@ -2,6 +2,20 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.2.2] - 2026-12-08
+
+### Added
+- 🎨 **Bar texture and font pickers** - New "Bar texture" and "Font" buttons in the options panel open a scrollable list. If you have LibSharedMedia-3.0 (almost every addon pack ships it, e.g. SharedMedia) all your textures and fonts show up; without it a small built-in list is used. Includes a "Default (client)" font for Russian and Chinese clients. If a saved texture/font pack is uninstalled the addon falls back to the default automatically.
+- 🌫️ **Fade animation** - The bar now fades in when the flight starts and fades out when you land. Toggle in the options panel or with `/ftt fade`.
+- 🕒 **Time format option** - Choose between `1:45`, `1m 45s` and `105s`. Click the button in the options panel or use `/ftt timeformat [colon|words|seconds]` (without argument it cycles). Applies to the bar, chat messages and the taxi map tooltip.
+- New texts localized in all 8 languages.
+
+### Technical
+- New `Media.lua`; `LibSharedMedia-3.0` is an optional dependency (`## OptionalDeps`), nothing is embedded.
+- Texture/font are re-applied on `PLAYER_LOGIN` so media registered by other addons is always available.
+
+---
+
 ## [1.2.1] - 2026-12-07
 
 ### Added

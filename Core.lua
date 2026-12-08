@@ -20,6 +20,10 @@ local DEFAULTS = {
     alertSeconds = 10,    -- How many seconds before landing the alert fires
     showPercent = true,   -- Show percentage on the bar text
     showArrival = false,  -- Show arrival clock time on the bar text
+    barTexture = "Blizzard",          -- Bar texture (LibSharedMedia name or built-in)
+    barFont = "Friz Quadrata TT",     -- Bar font (LibSharedMedia name or built-in)
+    timeFormat = "colon",             -- "colon" = 1:45, "words" = 1m 45s, "seconds" = 105s
+    fadeAnimation = true,             -- Fade the bar in and out
 }
 
 FlyTravelTimesDB = FlyTravelTimesDB or {}
@@ -181,8 +185,19 @@ timerFrame:Hide()
 
 -- Apply font size to bar text and route label
 local function ApplyFontSize(size)
-    timerFrame.text:SetFont("Fonts\\FRIZQT__.TTF", size, "OUTLINE")
-    timerFrame.routeLabel:SetFont("Fonts\\FRIZQT__.TTF", math.max(size - 2, 8), "OUTLINE")
+    size = size or FlyTravelTimesDB.fontSize or 13
+    local name = FTT.Media:Resolve("font", FlyTravelTimesDB.barFont)
+    FTT.Media:SetFont(timerFrame.text, name, size, "OUTLINE")
+    FTT.Media:SetFont(timerFrame.routeLabel, name, math.max(size - 2, 8), "OUTLINE")
+end
+
+-- Apply the saved bar texture (colors come from the bar style, so re-apply it)
+local function ApplyBarTexture()
+    local name = FTT.Media:Resolve("statusbar", FlyTravelTimesDB.barTexture)
+    timerFrame.bar:SetStatusBarTexture(FTT.Media:TexturePath(name))
+    if FTT.BarStyles and FlyTravelTimesDB.barStyle then
+        FTT.BarStyles:ApplyStyle(FlyTravelTimesDB.barStyle, timerFrame)
+    end
 end
 
 -- Resize the bar live (used by the options panel)
@@ -194,14 +209,79 @@ end
 -- Exposed for Options.lua
 FTT.timerFrame = timerFrame
 FTT.ApplyFontSize = ApplyFontSize
+FTT.ApplyBarTexture = ApplyBarTexture
 FTT.ApplySize = ApplySize
 
--- Format time as MM:SS
-local function FormatTime(seconds)
+-- Format a duration according to the chosen time format
+-- colon = 1:45, words = 1m 45s, seconds = 105s
+local function FormatTime(seconds, formatOverride)
     if not seconds then return "??:??" end
+    seconds = math.max(math.floor(seconds), 0)
+    local fmt = formatOverride or FlyTravelTimesDB.timeFormat
+    local L = FTT.L or {}
     local mins = math.floor(seconds / 60)
-    local secs = math.floor(seconds % 60)
+    local secs = seconds % 60
+    if fmt == "seconds" then
+        return string.format("%d%s", seconds, L["TIME_SEC"] or "s")
+    elseif fmt == "words" then
+        if mins == 0 then
+            return string.format("%d%s", secs, L["TIME_SEC"] or "s")
+        end
+        return string.format("%d%s %d%s", mins, L["TIME_MIN"] or "m", secs, L["TIME_SEC"] or "s")
+    end
     return string.format("%d:%02d", mins, secs)
+end
+FTT.FormatTime = FormatTime
+
+-- Fade in / out (own OnUpdate driver: no AnimationGroup API differences between clients)
+local FADE_TIME = 0.35
+local fadeDir = 0
+local fader = CreateFrame("Frame")
+fader:Hide()
+fader:SetScript("OnUpdate", function(self, elapsed)
+    local step = elapsed / FADE_TIME
+    if fadeDir > 0 then
+        local a = math.min(1, timerFrame:GetAlpha() + step)
+        timerFrame:SetAlpha(a)
+        if a >= 1 then fadeDir = 0; self:Hide() end
+    elseif fadeDir < 0 then
+        local a = math.max(0, timerFrame:GetAlpha() - step)
+        timerFrame:SetAlpha(a)
+        if a <= 0 then
+            fadeDir = 0
+            self:Hide()
+            timerFrame:Hide()
+            timerFrame:SetAlpha(1)
+        end
+    else
+        self:Hide()
+    end
+end)
+
+local function ShowBar()
+    if FlyTravelTimesDB.fadeAnimation ~= false then
+        if not timerFrame:IsShown() then timerFrame:SetAlpha(0) end
+        timerFrame:Show()
+        fadeDir = 1
+        fader:Show()
+    else
+        fadeDir = 0
+        fader:Hide()
+        timerFrame:SetAlpha(1)
+        timerFrame:Show()
+    end
+end
+
+local function HideBar()
+    if FlyTravelTimesDB.fadeAnimation ~= false and timerFrame:IsShown() then
+        fadeDir = -1
+        fader:Show()
+    else
+        fadeDir = 0
+        fader:Hide()
+        timerFrame:Hide()
+        timerFrame:SetAlpha(1)
+    end
 end
 
 -- Make it movable (respects lock state)
@@ -325,7 +405,7 @@ function FTT:StartFlightTimer(duration, fromNode, toNode)
     -- Set route label
     timerFrame.routeLabel:SetText(string.format("%s > %s", fromNode or "?", toNode or "?"))
     
-    timerFrame:Show()
+    ShowBar()
     
     if FlyTravelTimesDB.showEstimate then
         local L = FTT.L or {}
@@ -341,7 +421,7 @@ function FTT:StopFlightTimer()
     flightDuration = nil
     sourceNode = nil
     destNode = nil
-    timerFrame:Hide()
+    HideBar()
 end
 
 -- Update the timer bar
@@ -401,6 +481,7 @@ eventFrame:RegisterEvent("TAXIMAP_CLOSED")
 eventFrame:RegisterEvent("PLAYER_CONTROL_LOST")
 eventFrame:RegisterEvent("PLAYER_CONTROL_GAINED")
 eventFrame:RegisterEvent("ADDON_LOADED")
+eventFrame:RegisterEvent("PLAYER_LOGIN")
 
 -- True unless we clearly landed in a different zone than the destination node
 -- ("Name, Zone" node names). Used to skip learning partial legs of multi-stop flights.
@@ -440,10 +521,16 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
             if FlyTravelTimesDB.barStyle and FTT.BarStyles then
                 FTT.BarStyles:ApplyStyle(FlyTravelTimesDB.barStyle, timerFrame)
             end
-            -- Apply saved font size and size
+            -- Apply saved texture, font size and size
+            ApplyBarTexture()
             ApplyFontSize(FlyTravelTimesDB.fontSize or 13)
             ApplySize(FlyTravelTimesDB.barWidth or 300, FlyTravelTimesDB.barHeight or 30)
         end
+
+    elseif event == "PLAYER_LOGIN" then
+        -- All addons are loaded now, so media from LibSharedMedia packs is available
+        ApplyBarTexture()
+        ApplyFontSize(FlyTravelTimesDB.fontSize or 13)
         
     elseif event == "TAXIMAP_OPENED" then
         -- Store the current node NAME when taxi map opens
@@ -642,6 +729,27 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
         print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
             FlyTravelTimesDB.landingAlert and (L["ALERT_ON"] or "Landing alert enabled") or (L["ALERT_OFF"] or "Landing alert disabled")))
 
+    elseif msg == "fade" then
+        FlyTravelTimesDB.fadeAnimation = not (FlyTravelTimesDB.fadeAnimation ~= false)
+        print(string.format("|cff00ff00%s:|r %s: %s", L["ADDON_NAME"] or "FlyTravelTimes",
+            L["OPT_FADE"] or "Fade animation",
+            FlyTravelTimesDB.fadeAnimation and (L["ENABLED"] or "Enabled") or (L["DISABLED"] or "Disabled")))
+
+    elseif msg:match("^timeformat") then
+        local fmt = msg:match("^timeformat%s+(%a+)")
+        local order = { "colon", "words", "seconds" }
+        if fmt ~= "colon" and fmt ~= "words" and fmt ~= "seconds" then
+            -- no / unknown argument: cycle to the next format
+            local idx = 1
+            for i, v in ipairs(order) do
+                if v == (FlyTravelTimesDB.timeFormat or "colon") then idx = i end
+            end
+            fmt = order[idx % #order + 1]
+        end
+        FlyTravelTimesDB.timeFormat = fmt
+        print(string.format("|cff00ff00%s:|r %s: %s", L["ADDON_NAME"] or "FlyTravelTimes",
+            L["OPT_TIME_FORMAT"] or "Time format", FormatTime(105)))
+
     elseif msg == "resettimes" then
         FlyTravelTimesDB.learned = {}
         print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
@@ -676,6 +784,8 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
         print("  " .. (L["CMD_LOCK"] or "/ftt lock - Lock/unlock the bar position"))
         print("  " .. (L["CMD_FONTSIZE"] or "/ftt fontsize <6-32> - Set font size"))
         print("  " .. (L["CMD_RESETTIMES"] or "/ftt resettimes - Clear learned flight times"))
+        print("  /ftt fade - Toggle fade animation")
+        print("  /ftt timeformat [colon|words|seconds] - Change time format")
         print("  /ftt style <name> - Change bar style")
         print("  /ftt style list - Show all available styles")
         print("  " .. (L["CMD_HELP"] or "Drag the bar to move it"))
