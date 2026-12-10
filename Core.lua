@@ -24,6 +24,8 @@ local DEFAULTS = {
     barFont = "Friz Quadrata TT",     -- Bar font (LibSharedMedia name or built-in)
     timeFormat = "colon",             -- "colon" = 1:45, "words" = 1m 45s, "seconds" = 105s
     fadeAnimation = true,             -- Fade the bar in and out
+    scans = {},                       -- Flight node names collected with /ftt scan
+    scanAuto = false,                 -- Scan automatically whenever a flight map opens
 }
 
 FlyTravelTimesDB = FlyTravelTimesDB or {}
@@ -88,6 +90,9 @@ local function GetPlayerFaction()
     end
     return faction
 end
+
+FTT.GetGameVersion = GetGameVersion
+FTT.GetPlayerFaction = GetPlayerFaction
 
 -- Strip ", Zone Name" suffix from Retail taxi node names
 -- e.g. "Thrallmar, Hellfire Peninsula" -> "Thrallmar"
@@ -536,6 +541,7 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         -- Store the current node NAME when taxi map opens
         selectedDestinationName = nil
         lastTaxiNodeName = nil
+        if FTT.Scan then FTT.Scan:OnTaxiMapOpened() end
         
         if NumTaxiNodes and TaxiNodeGetType and TaxiNodeName then
             local numNodes = NumTaxiNodes()
@@ -568,6 +574,13 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
                             L["ADDON_NAME"] or "FlyTravelTimes",
                             version, faction,
                             tostring(lastTaxiNodeName), tostring(selectedDestinationName)))
+                        local loc = GetLocale()
+                        if not FTT.scanHintShown and loc ~= "enUS" and loc ~= "enGB"
+                            and FTT:TranslateNodeName(lastTaxiNodeName) == lastTaxiNodeName then
+                            FTT.scanHintShown = true
+                            print("|cff00ff00FlyTravelTimes:|r Your client language is not fully supported yet. "
+                                .. "Help add it: visit flight masters with /ftt scan auto, then /ftt scan export.")
+                        end
                     end
                 end
                 selectedDestinationName = nil
@@ -729,6 +742,9 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
         print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
             FlyTravelTimesDB.landingAlert and (L["ALERT_ON"] or "Landing alert enabled") or (L["ALERT_OFF"] or "Landing alert disabled")))
 
+    elseif msg:match("^scan") then
+        if FTT.Scan then FTT.Scan:Command(msg:match("^scan%s*(%a*)")) end
+
     elseif msg == "fade" then
         FlyTravelTimesDB.fadeAnimation = not (FlyTravelTimesDB.fadeAnimation ~= false)
         print(string.format("|cff00ff00%s:|r %s: %s", L["ADDON_NAME"] or "FlyTravelTimes",
@@ -784,6 +800,7 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
         print("  " .. (L["CMD_LOCK"] or "/ftt lock - Lock/unlock the bar position"))
         print("  " .. (L["CMD_FONTSIZE"] or "/ftt fontsize <6-32> - Set font size"))
         print("  " .. (L["CMD_RESETTIMES"] or "/ftt resettimes - Clear learned flight times"))
+        print("  /ftt scan [auto|export|clear] - Record flight node names (help translate the addon)")
         print("  /ftt fade - Toggle fade animation")
         print("  /ftt timeformat [colon|words|seconds] - Change time format")
         print("  /ftt style <name> - Change bar style")

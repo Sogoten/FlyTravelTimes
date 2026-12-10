@@ -2,6 +2,22 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.2.3] - 2026-12-09
+
+### Added
+- 🌍 **`/ftt scan`** - Help translate the addon! Open a flight master and type `/ftt scan` (or `/ftt scan auto` and just visit flight masters). The addon records the node names of your client language together with their map position (and node ID on Retail), which is the same in every language.
+  - `/ftt scan` - scan the open flight map
+  - `/ftt scan auto` - toggle automatic scanning whenever a flight map opens
+  - `/ftt scan export` - open a window with everything collected, ready to copy into a CurseForge comment or GitHub issue
+  - `/ftt scan clear` - delete the collected data
+- Clients whose language is not supported yet now get a one-time hint pointing to `/ftt scan` when a route cannot be found.
+
+### Technical
+- New `Scan.lua`. Scans are stored per game version / faction / language in `FlyTravelTimesDB.scans`.
+- New `tools/merge_scan.py` (dev tool, not part of the addon): pairs a scan from an English client with a scan from a localized client by node ID / map position and prints ready-made `LocaleNodeNames.lua` entries. Anything it cannot pair safely is reported instead of guessed.
+
+---
+
 ## [1.2.2] - 2026-12-08
 
 ### Added
