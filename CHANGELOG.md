@@ -2,6 +2,17 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.2.4] - 2026-12-10
+
+### Added
+- 🌍 **WoW Forever flight point names in 9 languages** - German, French, Spanish (EU and Latin America), Russian, Korean, Portuguese, Simplified and Traditional Chinese, for both factions.
+- ⏱️ **Estimated times for unmeasured routes (WoW Forever)** - Shown with `~`, based on the length of the flight path. Your own measured time replaces it after the first flight.
+
+### Fixed
+- Chinese clients: node names with a full-width comma are now handled.
+
+---
+
 ## [1.2.3] - 2026-12-09
 
 ### Added

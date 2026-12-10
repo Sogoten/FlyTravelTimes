@@ -145,6 +145,8 @@ FlyTravelTimes.LocaleNodeNames["frFR"] = {
 -- Strip ", Zone Name" suffix, e.g. "Beutebucht, Schlingendorntal" -> "Beutebucht"
 local function StripZoneSuffix(name)
     if not name then return name end
+    local i = name:find("，", 1, true) -- full-width comma (zhCN / zhTW)
+    if i then return name:sub(1, i - 1) end
     return name:match("^(.-)%s*,.*$") or name
 end
 

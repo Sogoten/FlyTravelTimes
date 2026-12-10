@@ -2,7 +2,7 @@
 ## Title: FlyTravelTimes
 ## Notes: Shows a progress bar with remaining flight time for all flight paths
 ## Author: Sogoten
-## Version: 1.2.3
+## Version: 1.2.4
 ## OptionalDeps: LibSharedMedia-3.0
 ## SavedVariables: FlyTravelTimesDB
 
@@ -11,6 +11,8 @@ BarStyles.lua
 FlightData.lua
 FlightDataForever.lua
 LocaleNodeNames.lua
+LocaleNodeNamesForever.lua
+FlightEstimates.lua
 Media.lua
 Core.lua
 Scan.lua

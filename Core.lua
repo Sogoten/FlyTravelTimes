@@ -176,7 +176,15 @@ function FTT:GetFlightTime(fromName, toName, ignoreLearned)
 
     -- Fallback: flight times measured in-game (routes missing from FlightData)
     if not ignoreLearned and learned then
-        return learned[LearnKey(rawTo, rawFrom)]
+        local t = learned[LearnKey(rawTo, rawFrom)]
+        if t then return t end
+    end
+
+    -- Last resort (WoW Forever): estimate from the path length. Second value = approximate.
+    -- Not returned when ignoreLearned, so a real measurement is always saved.
+    if not ignoreLearned and version == "FOREVER" and self.FlightEstimates then
+        local t = GetPair(self.FlightEstimates[faction], BareName(fromName), BareName(toName))
+        if t then return t, true end
     end
 
     return nil
@@ -367,13 +375,16 @@ timerFrame.bar.spark:SetBlendMode("ADD")
 timerFrame.bar.spark:SetSize(20, timerFrame.bar:GetHeight() * 2.5)
 
 -- Bar text (remaining time, optional percentage, optional arrival clock time)
+local flightApprox = false -- current duration is a length-based estimate
+
 local function BuildBarText(remaining, percentage)
     local L = FTT.L or {}
     local text
+    local left = (flightApprox and "~" or "") .. FormatTime(remaining)
     if FlyTravelTimesDB.showPercent ~= false then
-        text = string.format(L["REMAINING"] or "%s remaining (%d%%)", FormatTime(remaining), percentage)
+        text = string.format(L["REMAINING"] or "%s remaining (%d%%)", left, percentage)
     else
-        text = string.format(L["REMAINING_NOPCT"] or "%s remaining", FormatTime(remaining))
+        text = string.format(L["REMAINING_NOPCT"] or "%s remaining", left)
     end
     if FlyTravelTimesDB.showArrival then
         local arrival = date("%H:%M", math.floor(time() + remaining))
@@ -396,11 +407,12 @@ end
 FTT.FireLandingAlert = FireLandingAlert
 
 -- Start flight timer
-function FTT:StartFlightTimer(duration, fromNode, toNode)
+function FTT:StartFlightTimer(duration, fromNode, toNode, approx)
     if not FlyTravelTimesDB.enabled then return end
     
     flightStartTime = GetTime()
     flightDuration = duration
+    flightApprox = approx and true or false
     alertFired = false
     sourceNode = fromNode
     destNode = toNode
@@ -415,7 +427,7 @@ function FTT:StartFlightTimer(duration, fromNode, toNode)
     if FlyTravelTimesDB.showEstimate then
         local L = FTT.L or {}
         print(string.format("|cff00ff00FlyTravelTimes:|r %s",
-            string.format(L["FLIGHT_TIME"] or "Estimated flight time: %s", FormatTime(duration))))
+            string.format(L["FLIGHT_TIME"] or "Estimated flight time: %s", (flightApprox and "~" or "") .. FormatTime(duration))))
     end
 end
 
@@ -491,7 +503,8 @@ eventFrame:RegisterEvent("PLAYER_LOGIN")
 -- True unless we clearly landed in a different zone than the destination node
 -- ("Name, Zone" node names). Used to skip learning partial legs of multi-stop flights.
 local function LandedNearDestination(destName)
-    local suffix = destName and destName:match(",%s*(.+)$")
+    -- Chinese clients use a full-width comma
+    local suffix = destName and destName:gsub("，", ","):match(",%s*(.+)$")
     if not suffix or not GetZoneText then return true end
     suffix = suffix:lower()
     local zones = { (GetZoneText() or ""):lower() }
@@ -558,12 +571,12 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         -- Check if we're on a flight path
         C_Timer.After(0.2, function()
             if UnitOnTaxi("player") and lastTaxiNodeName and selectedDestinationName then
-                local duration = FTT:GetFlightTime(lastTaxiNodeName, selectedDestinationName)
+                local duration, approx = FTT:GetFlightTime(lastTaxiNodeName, selectedDestinationName)
                 -- Always measure the real flight time so the next flight on this route is exact
                 learnFrom, learnTo, learnStart = lastTaxiNodeName, selectedDestinationName, controlLostTime
                 learnExpected = duration
                 if duration then
-                    FTT:StartFlightTimer(duration, lastTaxiNodeName, selectedDestinationName)
+                    FTT:StartFlightTimer(duration, lastTaxiNodeName, selectedDestinationName, approx)
                 else
                     -- Flight path not in database: measured below for next time
                     local L = FTT.L or {}
@@ -654,10 +667,10 @@ if TaxiNodeOnButtonEnter then
         local toName = TaxiNodeName and TaxiNodeName(buttonID)
         
         if fromName and toName then
-            local duration = FTT:GetFlightTime(fromName, toName)
+            local duration, approx = FTT:GetFlightTime(fromName, toName)
             if duration then
                 -- Add flight time to tooltip with clock icon
-                GameTooltip:AddLine(string.format("|TInterface\\Icons\\INV_Misc_PocketWatch_02:16|t %s", FormatTime(duration)), 1, 1, 1)
+                GameTooltip:AddLine(string.format("|TInterface\\Icons\\INV_Misc_PocketWatch_02:16|t %s", (approx and "~" or "") .. FormatTime(duration)), 1, 1, 1)
                 GameTooltip:Show()
             end
         end
