@@ -824,6 +824,7 @@ FlyTravelTimes.FlightDB["FOREVER"] = {
             ["Theramore"] = 537,
         },
         ["Morgan's Vigil"] = {
+            ["Farholde Keep"] = 132, -- measured by DBM-FlightTimers
             ["Aerie Peak"] = 436,
             ["Booty Bay"] = 288,
             ["Chillwind Camp"] = 435,

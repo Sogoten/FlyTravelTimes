@@ -16,7 +16,7 @@ Works on **WoW Forever, Classic Era, TBC, MoP Classic and Retail**, for Horde an
 
 ## 🌍 Languages
 
-Interface in English, German, French, Spanish, Russian, Simplified Chinese, Traditional Chinese and Greek.
+Interface in English, German, French, Spanish, Russian, Simplified Chinese, Traditional Chinese, Italian, Korean and Portuguese (Brazil).
 
 On WoW Forever, flight point names are also supported in German, French, Spanish (EU and Latin America), Russian, Korean, Portuguese, Simplified and Traditional Chinese.
 

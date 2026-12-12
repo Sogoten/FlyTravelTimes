@@ -9,7 +9,12 @@ local Media = {}
 FTT.Media = Media
 
 local FALLBACK_TEXTURE = "Interface\\TargetingFrame\\UI-StatusBar"
+-- Friz Quadrata has no Korean / Chinese glyphs: use the client font there
+local locale = GetLocale()
 local FALLBACK_FONT = "Fonts\\FRIZQT__.TTF"
+if (locale == "koKR" or locale == "zhCN" or locale == "zhTW") and STANDARD_TEXT_FONT then
+    FALLBACK_FONT = STANDARD_TEXT_FONT
+end
 
 Media.DEFAULT_TEXTURE = "Blizzard"
 Media.DEFAULT_FONT = "Friz Quadrata TT"

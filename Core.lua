@@ -180,6 +180,12 @@ function FTT:GetFlightTime(fromName, toName, ignoreLearned)
         if t then return t end
     end
 
+    -- WoW Forever: add up the known times of the legs of this route (RouteSum.lua)
+    if not ignoreLearned and version == "FOREVER" and self.SumRoute then
+        local t = self:SumRoute(rawFrom, rawTo)
+        if t then return t, true end
+    end
+
     -- Last resort (WoW Forever): estimate from the path length. Second value = approximate.
     -- Not returned when ignoreLearned, so a real measurement is always saved.
     if not ignoreLearned and version == "FOREVER" and self.FlightEstimates then

@@ -2,6 +2,23 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.2.5] - 2026-12-11
+
+### Added
+- ⏱️ **Better estimates (WoW Forever)** - A route with no measured time is now the sum of the measured times of its legs, following the stops your character actually flies through. Still shown with `~`; the old length-based estimate is used only if a leg is unknown.
+
+### Languages
+- Added Italian interface translation (flight point names in Italian are not included).
+- Added Korean and Portuguese (Brazil) interface translations.
+- Translated the remaining lock / font size messages.
+- Fixed: Korean and Chinese clients now use the client font, so their text displays.
+- Removed Greek, as WoW has no Greek client.
+
+### Data
+- Morgan's Vigil → Farholde Keep: 132s (Alliance), measurement from DBM-FlightTimers.
+
+---
+
 ## [1.2.4] - 2026-12-10
 
 ### Added

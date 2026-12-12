@@ -1,5 +1,6 @@
 -- FlyTravelTimes Localization System
--- Supports: English, German, French, Spanish, Russian, Simplified Chinese, Traditional Chinese, Greek
+-- Supports: English, German, French, Spanish, Russian, Simplified Chinese, Traditional Chinese, Italian,
+-- Korean, Portuguese (Brazil)
 
 FlyTravelTimes = FlyTravelTimes or {}
 local FTT = FlyTravelTimes
@@ -179,27 +180,34 @@ elseif locale == "zhTW" then
     FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - 清除已記錄的飛行時間"
     FTT.L["TIMES_RESET"] = "已清除記錄的飛行時間"
 
--- Greek (Ελληνικά)
-elseif locale == "elGR" then
-    FTT.L["LOADED"] = "φορτώθηκε! Χρησιμοποίησε /ftt για επιλογές."
-    FTT.L["ENABLED"] = "Ενεργοποιημένο"
-    FTT.L["DISABLED"] = "Απενεργοποιημένο"
-    FTT.L["ESTIMATE_ON"] = "Μηνύματα εκτίμησης ενεργοποιημένα"
-    FTT.L["ESTIMATE_OFF"] = "Μηνύματα εκτίμησης απενεργοποιημένα"
-    FTT.L["POSITION_RESET"] = "Επαναφορά θέσης"
-    FTT.L["TESTING"] = "Δοκιμή πτήσης 2 λεπτών"
-    FTT.L["FLIGHT_TIME"] = "Εκτιμώμενος χρόνος πτήσης: %s"
-    FTT.L["REMAINING"] = "%s απομένουν (%d%%)"
-    FTT.L["CMD_HEADER"] = "εντολές:"
-    FTT.L["CMD_TOGGLE"] = "/ftt toggle - Ενεργοποίηση/απενεργοποίηση addon"
-    FTT.L["CMD_ESTIMATE"] = "/ftt estimate - Εναλλαγή μηνυμάτων εκτίμησης"
-    FTT.L["CMD_TEST"] = "/ftt test - Δοκιμή της μπάρας χρόνου"
-    FTT.L["CMD_RESET"] = "/ftt reset - Επαναφορά θέσης μπάρας"
-    FTT.L["CMD_HELP"] = "Σύρε τη μπάρα για να τη μετακινήσεις"
-    FTT.L["FLIGHT_LEARNED"] = "Καταγράφηκε χρόνος πτήσης: %s > %s = %s"
-    FTT.L["UPDATE_AVAILABLE"] = "Διατίθεται η έκδοση %s (έχεις την %s). Ενημέρωσε από το CurseForge."
-    FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - Διαγραφή καταγεγραμμένων χρόνων πτήσης"
-    FTT.L["TIMES_RESET"] = "Οι καταγεγραμμένοι χρόνοι πτήσης διαγράφηκαν"
+-- Italian (Italiano)
+elseif locale == "itIT" then
+    FTT.L["LOADED"] = "caricato! Usa /ftt per le opzioni."
+    FTT.L["ENABLED"] = "Attivato"
+    FTT.L["DISABLED"] = "Disattivato"
+    FTT.L["ESTIMATE_ON"] = "Messaggi di stima attivati"
+    FTT.L["ESTIMATE_OFF"] = "Messaggi di stima disattivati"
+    FTT.L["POSITION_RESET"] = "Posizione ripristinata"
+    FTT.L["TESTING"] = "Prova di un volo di 2 minuti"
+    FTT.L["FLIGHT_TIME"] = "Tempo di volo stimato: %s"
+    FTT.L["REMAINING"] = "%s rimanenti (%d%%)"
+    FTT.L["CMD_HEADER"] = "comandi:"
+    FTT.L["CMD_TOGGLE"] = "/ftt toggle - Attiva/disattiva l'addon"
+    FTT.L["CMD_ESTIMATE"] = "/ftt estimate - Attiva/disattiva i messaggi di stima"
+    FTT.L["CMD_TEST"] = "/ftt test - Prova la barra del timer"
+    FTT.L["CMD_RESET"] = "/ftt reset - Ripristina la posizione della barra"
+    FTT.L["CMD_LOCK"] = "/ftt lock - Blocca/sblocca la posizione della barra"
+    FTT.L["CMD_FONTSIZE"] = "/ftt fontsize <6-32> - Imposta la dimensione del testo"
+    FTT.L["CMD_HELP"] = "Trascina la barra per spostarla"
+    FTT.L["BAR_LOCKED"] = "Barra bloccata (non può essere spostata)"
+    FTT.L["BAR_UNLOCKED"] = "Barra sbloccata (trascina per spostarla)"
+    FTT.L["FONT_SIZE_SET"] = "Dimensione del testo impostata a %d"
+    FTT.L["FONT_SIZE_RANGE"] = "La dimensione del testo deve essere tra 6 e 32"
+    FTT.L["FONT_SIZE_CURRENT"] = "Dimensione attuale del testo: %d. Uso: /ftt fontsize <6-32>"
+    FTT.L["FLIGHT_LEARNED"] = "Tempo di volo registrato: %s > %s = %s"
+    FTT.L["UPDATE_AVAILABLE"] = "È disponibile la versione %s (hai la %s). Aggiorna da CurseForge."
+    FTT.L["CMD_RESETTIMES"] = "/ftt resettimes - Cancella i tempi di volo registrati"
+    FTT.L["TIMES_RESET"] = "Tempi di volo registrati cancellati"
 end
 
 
@@ -308,19 +316,19 @@ do
             ["OPT_RESET_POS"] = "重置位置",
             ["OPT_CLEAR_TIMES"] = "清除已記錄時間",
         },
-        ["elGR"] = {
-            ["CMD_CONFIG"] = "/ftt config - Άνοιγμα πίνακα επιλογών",
-            ["OPT_SUBTITLE"] = "Ρυθμίσεις μπάρας προόδου πτήσης",
-            ["OPT_ENABLED"] = "Ενεργοποίηση addon",
-            ["OPT_ESTIMATE"] = "Εμφάνιση χρόνου πτήσης στο chat",
-            ["OPT_LOCK"] = "Κλείδωμα θέσης μπάρας",
-            ["OPT_WIDTH"] = "Πλάτος μπάρας",
-            ["OPT_HEIGHT"] = "Ύψος μπάρας",
-            ["OPT_FONTSIZE"] = "Μέγεθος γραμματοσειράς",
-            ["OPT_STYLE"] = "Στυλ μπάρας",
-            ["OPT_PREVIEW"] = "Δοκιμή μπάρας (2 λεπτά)",
-            ["OPT_RESET_POS"] = "Επαναφορά θέσης",
-            ["OPT_CLEAR_TIMES"] = "Διαγραφή μαθημένων χρόνων",
+        ["itIT"] = {
+            ["CMD_CONFIG"] = "/ftt config - Apri il pannello delle opzioni",
+            ["OPT_SUBTITLE"] = "Impostazioni della barra di avanzamento del volo",
+            ["OPT_ENABLED"] = "Attiva l'addon",
+            ["OPT_ESTIMATE"] = "Mostra il tempo di volo in chat",
+            ["OPT_LOCK"] = "Blocca la posizione della barra",
+            ["OPT_WIDTH"] = "Larghezza della barra",
+            ["OPT_HEIGHT"] = "Altezza della barra",
+            ["OPT_FONTSIZE"] = "Dimensione del testo",
+            ["OPT_STYLE"] = "Stile della barra",
+            ["OPT_PREVIEW"] = "Anteprima barra (2 min)",
+            ["OPT_RESET_POS"] = "Ripristina posizione",
+            ["OPT_CLEAR_TIMES"] = "Cancella tempi registrati",
         },
     }
     translations["esMX"] = translations["esES"]
@@ -429,18 +437,18 @@ do
             ["OPT_SHOW_ARRIVAL"] = "顯示抵達時間（時鐘）",
             ["OPT_TEST_ALERT"] = "測試提醒",
         },
-        ["elGR"] = {
-            ["REMAINING_NOPCT"] = "%s απομένουν",
-            ["ARRIVES"] = "Άφιξη %s",
-            ["LANDING_SOON"] = "Προσγείωση σε %d δευτερόλεπτα!",
-            ["ALERT_ON"] = "Ειδοποίηση προσγείωσης ενεργοποιημένη",
-            ["ALERT_OFF"] = "Ειδοποίηση προσγείωσης απενεργοποιημένη",
-            ["CMD_ALERT"] = "/ftt alert - Εναλλαγή ειδοποίησης προσγείωσης",
-            ["OPT_ALERT"] = "Ειδοποίηση προσγείωσης (ήχος + αναλαμπή)",
-            ["OPT_ALERT_SECONDS"] = "Δευτερόλεπτα πριν την προσγείωση",
-            ["OPT_SHOW_PERCENT"] = "Εμφάνιση ποσοστού στη μπάρα",
-            ["OPT_SHOW_ARRIVAL"] = "Εμφάνιση ώρας άφιξης",
-            ["OPT_TEST_ALERT"] = "Δοκιμή ειδοποίησης",
+        ["itIT"] = {
+            ["REMAINING_NOPCT"] = "%s rimanenti",
+            ["ARRIVES"] = "Arrivo %s",
+            ["LANDING_SOON"] = "Atterraggio tra %d secondi!",
+            ["ALERT_ON"] = "Avviso di atterraggio attivato",
+            ["ALERT_OFF"] = "Avviso di atterraggio disattivato",
+            ["CMD_ALERT"] = "/ftt alert - Attiva/disattiva l'avviso di atterraggio",
+            ["OPT_ALERT"] = "Avviso di atterraggio (suono + lampeggio)",
+            ["OPT_ALERT_SECONDS"] = "Secondi di preavviso",
+            ["OPT_SHOW_PERCENT"] = "Mostra la percentuale sulla barra",
+            ["OPT_SHOW_ARRIVAL"] = "Mostra l'ora di arrivo",
+            ["OPT_TEST_ALERT"] = "Prova avviso",
         },
     }
     translations["esMX"] = translations["esES"]
@@ -514,13 +522,193 @@ do
             ["TIME_MIN"] = "分",
             ["TIME_SEC"] = "秒",
         },
-        ["elGR"] = {
-            ["OPT_FADE"] = "Animation σταδιακής εμφάνισης",
-            ["OPT_TIME_FORMAT"] = "Μορφή χρόνου",
-            ["OPT_TEXTURE"] = "Υφή μπάρας",
-            ["OPT_FONT"] = "Γραμματοσειρά",
-            ["TIME_MIN"] = "λ",
-            ["TIME_SEC"] = "δ",
+        ["itIT"] = {
+            ["OPT_FADE"] = "Animazione in dissolvenza",
+            ["OPT_TIME_FORMAT"] = "Formato del tempo",
+            ["OPT_TEXTURE"] = "Texture della barra",
+            ["OPT_FONT"] = "Carattere",
+            ["TIME_MIN"] = "m",
+            ["TIME_SEC"] = "s",
+        },
+    }
+    translations["esMX"] = translations["esES"]
+
+    local t = translations[locale]
+    if t then
+        for k, v in pairs(t) do FTT.L[k] = v end
+    end
+end
+
+-- Lock / font size strings, plus Korean and Portuguese (Brazil)
+do
+    local translations = {
+        ["deDE"] = {
+            ["BAR_LOCKED"] = "Leiste gesperrt (kann nicht verschoben werden)",
+            ["BAR_UNLOCKED"] = "Leiste entsperrt (zum Verschieben ziehen)",
+            ["FONT_SIZE_SET"] = "Schriftgröße auf %d gesetzt",
+            ["FONT_SIZE_RANGE"] = "Die Schriftgröße muss zwischen 6 und 32 liegen",
+            ["FONT_SIZE_CURRENT"] = "Aktuelle Schriftgröße: %d. Nutzung: /ftt fontsize <6-32>",
+            ["CMD_LOCK"] = "/ftt lock - Leistenposition sperren/entsperren",
+            ["CMD_FONTSIZE"] = "/ftt fontsize <6-32> - Schriftgröße festlegen",
+        },
+        ["frFR"] = {
+            ["BAR_LOCKED"] = "Barre verrouillée (impossible de la déplacer)",
+            ["BAR_UNLOCKED"] = "Barre déverrouillée (faites glisser pour la déplacer)",
+            ["FONT_SIZE_SET"] = "Taille de police réglée sur %d",
+            ["FONT_SIZE_RANGE"] = "La taille de police doit être comprise entre 6 et 32",
+            ["FONT_SIZE_CURRENT"] = "Taille de police actuelle : %d. Utilisation : /ftt fontsize <6-32>",
+            ["CMD_LOCK"] = "/ftt lock - Verrouiller/déverrouiller la barre",
+            ["CMD_FONTSIZE"] = "/ftt fontsize <6-32> - Régler la taille de la police",
+        },
+        ["esES"] = {
+            ["BAR_LOCKED"] = "Barra bloqueada (no se puede mover)",
+            ["BAR_UNLOCKED"] = "Barra desbloqueada (arrastra para moverla)",
+            ["FONT_SIZE_SET"] = "Tamaño de fuente fijado en %d",
+            ["FONT_SIZE_RANGE"] = "El tamaño de fuente debe estar entre 6 y 32",
+            ["FONT_SIZE_CURRENT"] = "Tamaño de fuente actual: %d. Uso: /ftt fontsize <6-32>",
+            ["CMD_LOCK"] = "/ftt lock - Bloquear/desbloquear la barra",
+            ["CMD_FONTSIZE"] = "/ftt fontsize <6-32> - Cambiar el tamaño de fuente",
+        },
+        ["ruRU"] = {
+            ["BAR_LOCKED"] = "Панель закреплена (перемещение невозможно)",
+            ["BAR_UNLOCKED"] = "Панель откреплена (перетащите, чтобы переместить)",
+            ["FONT_SIZE_SET"] = "Размер шрифта: %d",
+            ["FONT_SIZE_RANGE"] = "Размер шрифта должен быть от 6 до 32",
+            ["FONT_SIZE_CURRENT"] = "Текущий размер шрифта: %d. Использование: /ftt fontsize <6-32>",
+            ["CMD_LOCK"] = "/ftt lock - Закрепить/открепить панель",
+            ["CMD_FONTSIZE"] = "/ftt fontsize <6-32> - Задать размер шрифта",
+        },
+        ["zhCN"] = {
+            ["BAR_LOCKED"] = "时间条已锁定（无法移动）",
+            ["BAR_UNLOCKED"] = "时间条已解锁（拖动以移动）",
+            ["FONT_SIZE_SET"] = "字体大小已设为 %d",
+            ["FONT_SIZE_RANGE"] = "字体大小必须在 6 到 32 之间",
+            ["FONT_SIZE_CURRENT"] = "当前字体大小：%d。用法：/ftt fontsize <6-32>",
+            ["CMD_LOCK"] = "/ftt lock - 锁定/解锁时间条",
+            ["CMD_FONTSIZE"] = "/ftt fontsize <6-32> - 设置字体大小",
+        },
+        ["zhTW"] = {
+            ["BAR_LOCKED"] = "時間條已鎖定（無法移動）",
+            ["BAR_UNLOCKED"] = "時間條已解鎖（拖曳以移動）",
+            ["FONT_SIZE_SET"] = "字型大小已設為 %d",
+            ["FONT_SIZE_RANGE"] = "字型大小必須介於 6 到 32 之間",
+            ["FONT_SIZE_CURRENT"] = "目前字型大小：%d。用法：/ftt fontsize <6-32>",
+            ["CMD_LOCK"] = "/ftt lock - 鎖定/解鎖時間條",
+            ["CMD_FONTSIZE"] = "/ftt fontsize <6-32> - 設定字型大小",
+        },
+        ["koKR"] = {
+            ["LOADED"] = "로드되었습니다! /ftt 로 설정을 여세요.",
+            ["ENABLED"] = "활성화됨",
+            ["DISABLED"] = "비활성화됨",
+            ["ESTIMATE_ON"] = "예상 시간 메시지 활성화됨",
+            ["ESTIMATE_OFF"] = "예상 시간 메시지 비활성화됨",
+            ["POSITION_RESET"] = "위치가 초기화되었습니다",
+            ["TESTING"] = "2분 비행 테스트 중",
+            ["FLIGHT_TIME"] = "예상 비행 시간: %s",
+            ["REMAINING"] = "%s 남음 (%d%%)",
+            ["CMD_HEADER"] = "명령어:",
+            ["CMD_TOGGLE"] = "/ftt toggle - 애드온 켜기/끄기",
+            ["CMD_ESTIMATE"] = "/ftt estimate - 예상 시간 메시지 전환",
+            ["CMD_TEST"] = "/ftt test - 타이머 바 테스트",
+            ["CMD_RESET"] = "/ftt reset - 바 위치 초기화",
+            ["CMD_HELP"] = "바를 드래그하여 이동하세요",
+            ["FLIGHT_LEARNED"] = "비행 시간 기록됨: %s > %s = %s",
+            ["UPDATE_AVAILABLE"] = "%s 버전이 나왔습니다 (현재 %s). CurseForge에서 업데이트하세요.",
+            ["CMD_RESETTIMES"] = "/ftt resettimes - 기록된 비행 시간 삭제",
+            ["TIMES_RESET"] = "기록된 비행 시간이 삭제되었습니다",
+            ["CMD_CONFIG"] = "/ftt config - 설정 창 열기",
+            ["OPT_SUBTITLE"] = "비행 진행 바 설정",
+            ["OPT_ENABLED"] = "애드온 사용",
+            ["OPT_ESTIMATE"] = "대화창에 비행 시간 표시",
+            ["OPT_LOCK"] = "바 위치 잠금",
+            ["OPT_WIDTH"] = "바 너비",
+            ["OPT_HEIGHT"] = "바 높이",
+            ["OPT_FONTSIZE"] = "글꼴 크기",
+            ["OPT_STYLE"] = "바 스타일",
+            ["OPT_PREVIEW"] = "바 미리보기 (2분)",
+            ["OPT_RESET_POS"] = "위치 초기화",
+            ["OPT_CLEAR_TIMES"] = "기록된 시간 삭제",
+            ["REMAINING_NOPCT"] = "%s 남음",
+            ["ARRIVES"] = "도착 %s",
+            ["LANDING_SOON"] = "%d초 후 착륙!",
+            ["ALERT_ON"] = "착륙 알림 활성화됨",
+            ["ALERT_OFF"] = "착륙 알림 비활성화됨",
+            ["CMD_ALERT"] = "/ftt alert - 착륙 알림 전환",
+            ["OPT_ALERT"] = "착륙 알림 (소리 + 작업 표시줄 깜박임)",
+            ["OPT_ALERT_SECONDS"] = "착륙 몇 초 전에 알림",
+            ["OPT_SHOW_PERCENT"] = "바에 백분율 표시",
+            ["OPT_SHOW_ARRIVAL"] = "도착 시각 표시",
+            ["OPT_TEST_ALERT"] = "알림 테스트",
+            ["OPT_FADE"] = "페이드 애니메이션",
+            ["OPT_TIME_FORMAT"] = "시간 형식",
+            ["OPT_TEXTURE"] = "바 텍스처",
+            ["OPT_FONT"] = "글꼴",
+            ["TIME_MIN"] = "분",
+            ["TIME_SEC"] = "초",
+            ["BAR_LOCKED"] = "바가 잠겼습니다 (이동 불가)",
+            ["BAR_UNLOCKED"] = "바 잠금이 해제되었습니다 (드래그하여 이동)",
+            ["FONT_SIZE_SET"] = "글꼴 크기가 %d(으)로 설정되었습니다",
+            ["FONT_SIZE_RANGE"] = "글꼴 크기는 6에서 32 사이여야 합니다",
+            ["FONT_SIZE_CURRENT"] = "현재 글꼴 크기: %d. 사용법: /ftt fontsize <6-32>",
+            ["CMD_LOCK"] = "/ftt lock - 바 잠금/해제",
+            ["CMD_FONTSIZE"] = "/ftt fontsize <6-32> - 글꼴 크기 설정",
+        },
+        ["ptBR"] = {
+            ["LOADED"] = "carregado! Use /ftt para ver as opções.",
+            ["ENABLED"] = "Ativado",
+            ["DISABLED"] = "Desativado",
+            ["ESTIMATE_ON"] = "Mensagens de estimativa ativadas",
+            ["ESTIMATE_OFF"] = "Mensagens de estimativa desativadas",
+            ["POSITION_RESET"] = "Posição redefinida",
+            ["TESTING"] = "Testando um voo de 2 minutos",
+            ["FLIGHT_TIME"] = "Tempo de voo estimado: %s",
+            ["REMAINING"] = "%s restantes (%d%%)",
+            ["CMD_HEADER"] = "comandos:",
+            ["CMD_TOGGLE"] = "/ftt toggle - Ativar/desativar o addon",
+            ["CMD_ESTIMATE"] = "/ftt estimate - Alternar mensagens de estimativa",
+            ["CMD_TEST"] = "/ftt test - Testar a barra de tempo",
+            ["CMD_RESET"] = "/ftt reset - Redefinir a posição da barra",
+            ["CMD_HELP"] = "Arraste a barra para movê-la",
+            ["FLIGHT_LEARNED"] = "Tempo de voo registrado: %s > %s = %s",
+            ["UPDATE_AVAILABLE"] = "A versão %s está disponível (você tem a %s). Atualize pelo CurseForge.",
+            ["CMD_RESETTIMES"] = "/ftt resettimes - Apagar os tempos de voo registrados",
+            ["TIMES_RESET"] = "Tempos de voo registrados apagados",
+            ["CMD_CONFIG"] = "/ftt config - Abrir o painel de opções",
+            ["OPT_SUBTITLE"] = "Configurações da barra de progresso do voo",
+            ["OPT_ENABLED"] = "Ativar addon",
+            ["OPT_ESTIMATE"] = "Mostrar o tempo de voo no chat",
+            ["OPT_LOCK"] = "Travar a posição da barra",
+            ["OPT_WIDTH"] = "Largura da barra",
+            ["OPT_HEIGHT"] = "Altura da barra",
+            ["OPT_FONTSIZE"] = "Tamanho da fonte",
+            ["OPT_STYLE"] = "Estilo da barra",
+            ["OPT_PREVIEW"] = "Pré-visualizar barra (2 min)",
+            ["OPT_RESET_POS"] = "Redefinir posição",
+            ["OPT_CLEAR_TIMES"] = "Apagar tempos registrados",
+            ["REMAINING_NOPCT"] = "%s restantes",
+            ["ARRIVES"] = "Chegada %s",
+            ["LANDING_SOON"] = "Pouso em %d segundos!",
+            ["ALERT_ON"] = "Alerta de pouso ativado",
+            ["ALERT_OFF"] = "Alerta de pouso desativado",
+            ["CMD_ALERT"] = "/ftt alert - Alternar o alerta de pouso",
+            ["OPT_ALERT"] = "Alerta de pouso (som + piscar na barra de tarefas)",
+            ["OPT_ALERT_SECONDS"] = "Segundos de antecedência do alerta",
+            ["OPT_SHOW_PERCENT"] = "Mostrar porcentagem na barra",
+            ["OPT_SHOW_ARRIVAL"] = "Mostrar hora de chegada",
+            ["OPT_TEST_ALERT"] = "Testar alerta",
+            ["OPT_FADE"] = "Animação de esmaecimento",
+            ["OPT_TIME_FORMAT"] = "Formato de tempo",
+            ["OPT_TEXTURE"] = "Textura da barra",
+            ["OPT_FONT"] = "Fonte",
+            ["TIME_MIN"] = "m",
+            ["TIME_SEC"] = "s",
+            ["BAR_LOCKED"] = "Barra travada (não pode ser movida)",
+            ["BAR_UNLOCKED"] = "Barra destravada (arraste para mover)",
+            ["FONT_SIZE_SET"] = "Tamanho da fonte definido como %d",
+            ["FONT_SIZE_RANGE"] = "O tamanho da fonte deve estar entre 6 e 32",
+            ["FONT_SIZE_CURRENT"] = "Tamanho atual da fonte: %d. Uso: /ftt fontsize <6-32>",
+            ["CMD_LOCK"] = "/ftt lock - Travar/destravar a barra",
+            ["CMD_FONTSIZE"] = "/ftt fontsize <6-32> - Definir o tamanho da fonte",
         },
     }
     translations["esMX"] = translations["esES"]
