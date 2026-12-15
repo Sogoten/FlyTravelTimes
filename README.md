@@ -16,7 +16,7 @@ Works on **WoW Forever, Classic Era, TBC, MoP Classic and Retail**, for Horde an
 
 ## 🌍 Languages
 
-Interface in English, German, French, Spanish, Russian, Simplified Chinese, Traditional Chinese, Italian, Korean and Portuguese (Brazil).
+Interface in English, German, French, Spanish, Russian, Korean, Portuguese (Brazil), Simplified and Traditional Chinese, plus Italian (Retail only).
 
 On WoW Forever, flight point names are also supported in German, French, Spanish (EU and Latin America), Russian, Korean, Portuguese, Simplified and Traditional Chinese.
 
@@ -29,8 +29,8 @@ On WoW Forever, flight point names are also supported in German, French, Spanish
 | `/ftt toggle` | Enable / disable |
 | `/ftt test` | Test the bar |
 | `/ftt lock` / `/ftt reset` | Lock / reset position |
-| `/ftt style list` / `/ftt style <name>` | Bar styles |
-| `/ftt fontsize <6-32>` | Font size |
+| `/ftt style list` / `/ftt style NAME` | Bar styles |
+| `/ftt fontsize 6-32` | Font size |
 | `/ftt timeformat` | Change time format |
 | `/ftt fade` / `/ftt alert` | Fade animation / landing alert |
 | `/ftt estimate` | Flight time chat messages |
@@ -39,10 +39,8 @@ On WoW Forever, flight point names are also supported in German, French, Spanish
 
 ## 🤝 Help translate
 
-Open a flight master, type `/ftt scan`, then `/ftt scan export` and paste the result in a CurseForge comment or GitHub issue.
+Translations may contain mistakes. If you spot one, please leave a comment!
 
-## 🙏 Credits
+Missing flight point names? Open a flight master, type `/ftt scan`, then `/ftt scan export` and paste the result in a CurseForge comment or GitHub issue.
 
-Flight data from RXP Guides (RestedXP), InFlight and DBM-FlightTimers. Flight network for estimates from OpenMap (MIT).
-
-Created by **Sogoten**.
+Created by **Sogoten**

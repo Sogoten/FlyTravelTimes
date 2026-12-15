@@ -1,6 +1,5 @@
 -- FlyTravelTimes Flight Data for WoW Forever
--- Flight times measured by the InFlight addon on WoW Forever (InFlight 12.1.005, global_classic
--- overlaid with global_forever). Keyed by the node name WITHOUT the ", Zone" suffix.
+-- Keyed by the node name WITHOUT the ", Zone" suffix.
 -- Core.lua looks these up first on WoW Forever and falls back to the CLASSIC table.
 
 FlyTravelTimes = FlyTravelTimes or {}
@@ -824,7 +823,7 @@ FlyTravelTimes.FlightDB["FOREVER"] = {
             ["Theramore"] = 537,
         },
         ["Morgan's Vigil"] = {
-            ["Farholde Keep"] = 132, -- measured by DBM-FlightTimers
+            ["Farholde Keep"] = 132,
             ["Aerie Peak"] = 436,
             ["Booty Bay"] = 288,
             ["Chillwind Camp"] = 435,
