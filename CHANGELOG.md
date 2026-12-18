@@ -2,6 +2,17 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.3.0] - 2026-12-18
+
+### Added
+- 📊 **Flight statistics** - Every completed flight is recorded: flights taken, total time in the air, average and longest flight, and your most flown routes. Open with `/ftt stats` or left-click the minimap button.
+- 🗺️ **Minimap button** - Hover for a quick stats summary, left-click for the statistics window, right-click for the options panel, drag to move it around the minimap. Hide or show it with `/ftt minimap`.
+
+### Notes
+- Statistics start counting from this version. Partial legs of multi-stop flights are not counted.
+
+---
+
 ## [1.2.5] - 2026-12-11
 
 ### Added

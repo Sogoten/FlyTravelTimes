@@ -26,6 +26,9 @@ local DEFAULTS = {
     fadeAnimation = true,             -- Fade the bar in and out
     scans = {},                       -- Flight node names collected with /ftt scan
     scanAuto = false,                 -- Scan automatically whenever a flight map opens
+    stats = {},                       -- Flight statistics (see Stats.lua)
+    minimapHide = false,              -- Hide the minimap button
+    minimapAngle = 200,               -- Minimap button position (degrees)
 }
 
 FlyTravelTimesDB = FlyTravelTimesDB or {}
@@ -621,6 +624,7 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
                 -- landed at the chosen destination (not at an intermediate stop)
                 C_Timer.After(0.5, function()
                     if not LandedNearDestination(cTo) then return end
+                    if FTT.Stats then FTT.Stats:Record(cFrom, cTo, measured) end
                     FlyTravelTimesDB.learned = FlyTravelTimesDB.learned or {}
                     local key = LearnKey(cFrom, cTo)
                     local dbTime = FTT:GetFlightTime(cFrom, cTo, true)
@@ -756,6 +760,16 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
             FTT:OpenOptions()
         end
 
+    elseif msg == "stats" then
+        if FTT.Stats then FTT.Stats:Toggle() end
+
+    elseif msg == "minimap" then
+        if FTT.Stats then
+            local shown = FTT.Stats:ToggleMinimap()
+            print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
+                shown and (L["MINIMAP_SHOWN"] or "Minimap button shown") or (L["MINIMAP_HIDDEN"] or "Minimap button hidden")))
+        end
+
     elseif msg == "alert" then
         FlyTravelTimesDB.landingAlert = not FlyTravelTimesDB.landingAlert
         print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
@@ -820,6 +834,8 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
         print("  " .. (L["CMD_FONTSIZE"] or "/ftt fontsize <6-32> - Set font size"))
         print("  " .. (L["CMD_RESETTIMES"] or "/ftt resettimes - Clear learned flight times"))
         print("  /ftt scan [auto|export|clear] - Record flight node names (help translate the addon)")
+        print("  " .. (L["CMD_STATS"] or "/ftt stats - Show flight statistics"))
+        print("  " .. (L["CMD_MINIMAP"] or "/ftt minimap - Show/hide the minimap button"))
         print("  /ftt fade - Toggle fade animation")
         print("  /ftt timeformat [colon|words|seconds] - Change time format")
         print("  /ftt style <name> - Change bar style")
