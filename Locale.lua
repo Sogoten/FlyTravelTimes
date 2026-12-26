@@ -894,3 +894,131 @@ do
         for k, v in pairs(t) do FTT.L[k] = v end
     end
 end
+
+-- 1.3.2: learned times window
+do
+    local T = {
+        ["deDE"] = {
+            ["CMD_LEARNED"] = "/ftt learned - Gelernte Flugzeiten anzeigen",
+            ["LEARNED_TITLE"] = "Gelernte Flugzeiten",
+            ["LEARNED_EMPTY"] = "Noch keine Flugzeiten gelernt.",
+        },
+        ["frFR"] = {
+            ["CMD_LEARNED"] = "/ftt learned - Afficher les temps de vol appris",
+            ["LEARNED_TITLE"] = "Temps de vol appris",
+            ["LEARNED_EMPTY"] = "Aucun temps de vol appris pour l'instant.",
+        },
+        ["esES"] = {
+            ["CMD_LEARNED"] = "/ftt learned - Mostrar los tiempos de vuelo aprendidos",
+            ["LEARNED_TITLE"] = "Tiempos de vuelo aprendidos",
+            ["LEARNED_EMPTY"] = "Todavía no hay tiempos aprendidos.",
+        },
+        ["ruRU"] = {
+            ["CMD_LEARNED"] = "/ftt learned - Показать изученное время полётов",
+            ["LEARNED_TITLE"] = "Изученное время полётов",
+            ["LEARNED_EMPTY"] = "Изученного времени пока нет.",
+        },
+        ["zhCN"] = {
+            ["CMD_LEARNED"] = "/ftt learned - 显示已记录的飞行时间",
+            ["LEARNED_TITLE"] = "已记录的飞行时间",
+            ["LEARNED_EMPTY"] = "尚未记录任何飞行时间。",
+        },
+        ["zhTW"] = {
+            ["CMD_LEARNED"] = "/ftt learned - 顯示已記錄的飛行時間",
+            ["LEARNED_TITLE"] = "已記錄的飛行時間",
+            ["LEARNED_EMPTY"] = "尚未記錄任何飛行時間。",
+        },
+        ["itIT"] = {
+            ["CMD_LEARNED"] = "/ftt learned - Mostra i tempi di volo registrati",
+            ["LEARNED_TITLE"] = "Tempi di volo registrati",
+            ["LEARNED_EMPTY"] = "Nessun tempo di volo registrato.",
+        },
+        ["koKR"] = {
+            ["CMD_LEARNED"] = "/ftt learned - 학습한 비행 시간 보기",
+            ["LEARNED_TITLE"] = "학습한 비행 시간",
+            ["LEARNED_EMPTY"] = "아직 학습한 비행 시간이 없습니다.",
+        },
+        ["ptBR"] = {
+            ["CMD_LEARNED"] = "/ftt learned - Mostrar os tempos de voo aprendidos",
+            ["LEARNED_TITLE"] = "Tempos de voo aprendidos",
+            ["LEARNED_EMPTY"] = "Nenhum tempo de voo aprendido ainda.",
+        },
+    }
+    T.esMX = T.esES
+    for key, text in pairs(T[locale] or {}) do
+        FTT.L[key] = text
+    end
+end
+
+-- 1.3.2: remaining help lines
+do
+    local T = {
+        ["deDE"] = {
+            ["CMD_SCAN"] = "/ftt scan [auto|export|clear] - Flugpunktnamen erfassen (hilft beim Übersetzen)",
+            ["CMD_FADE"] = "/ftt fade - Ein-/Ausblendanimation umschalten",
+            ["CMD_TIMEFORMAT"] = "/ftt timeformat [colon|words|seconds] - Zeitformat ändern",
+            ["CMD_STYLE"] = "/ftt style <name> - Leistenstil ändern",
+            ["CMD_STYLELIST"] = "/ftt style list - Alle Stile anzeigen",
+        },
+        ["frFR"] = {
+            ["CMD_SCAN"] = "/ftt scan [auto|export|clear] - Enregistrer les noms des points de vol (aide à la traduction)",
+            ["CMD_FADE"] = "/ftt fade - Activer/désactiver le fondu",
+            ["CMD_TIMEFORMAT"] = "/ftt timeformat [colon|words|seconds] - Changer le format de l'heure",
+            ["CMD_STYLE"] = "/ftt style <name> - Changer le style de la barre",
+            ["CMD_STYLELIST"] = "/ftt style list - Afficher tous les styles",
+        },
+        ["esES"] = {
+            ["CMD_SCAN"] = "/ftt scan [auto|export|clear] - Registrar nombres de puntos de vuelo (ayuda a traducir)",
+            ["CMD_FADE"] = "/ftt fade - Activar/desactivar el fundido",
+            ["CMD_TIMEFORMAT"] = "/ftt timeformat [colon|words|seconds] - Cambiar el formato de tiempo",
+            ["CMD_STYLE"] = "/ftt style <name> - Cambiar el estilo de la barra",
+            ["CMD_STYLELIST"] = "/ftt style list - Mostrar todos los estilos",
+        },
+        ["ruRU"] = {
+            ["CMD_SCAN"] = "/ftt scan [auto|export|clear] - Записать названия точек полёта (помощь с переводом)",
+            ["CMD_FADE"] = "/ftt fade - Включить/выключить плавное появление",
+            ["CMD_TIMEFORMAT"] = "/ftt timeformat [colon|words|seconds] - Изменить формат времени",
+            ["CMD_STYLE"] = "/ftt style <name> - Изменить стиль панели",
+            ["CMD_STYLELIST"] = "/ftt style list - Показать все стили",
+        },
+        ["zhCN"] = {
+            ["CMD_SCAN"] = "/ftt scan [auto|export|clear] - 记录飞行点名称（帮助翻译插件）",
+            ["CMD_FADE"] = "/ftt fade - 开启/关闭淡入淡出",
+            ["CMD_TIMEFORMAT"] = "/ftt timeformat [colon|words|seconds] - 更改时间格式",
+            ["CMD_STYLE"] = "/ftt style <name> - 更改时间条样式",
+            ["CMD_STYLELIST"] = "/ftt style list - 显示所有样式",
+        },
+        ["zhTW"] = {
+            ["CMD_SCAN"] = "/ftt scan [auto|export|clear] - 記錄飛行點名稱（協助翻譯插件）",
+            ["CMD_FADE"] = "/ftt fade - 開啟/關閉淡入淡出",
+            ["CMD_TIMEFORMAT"] = "/ftt timeformat [colon|words|seconds] - 變更時間格式",
+            ["CMD_STYLE"] = "/ftt style <name> - 變更時間條樣式",
+            ["CMD_STYLELIST"] = "/ftt style list - 顯示所有樣式",
+        },
+        ["itIT"] = {
+            ["CMD_SCAN"] = "/ftt scan [auto|export|clear] - Registra i nomi dei punti di volo (aiuta a tradurre)",
+            ["CMD_FADE"] = "/ftt fade - Attiva/disattiva la dissolvenza",
+            ["CMD_TIMEFORMAT"] = "/ftt timeformat [colon|words|seconds] - Cambia il formato del tempo",
+            ["CMD_STYLE"] = "/ftt style <name> - Cambia lo stile della barra",
+            ["CMD_STYLELIST"] = "/ftt style list - Mostra tutti gli stili",
+        },
+        ["koKR"] = {
+            ["CMD_SCAN"] = "/ftt scan [auto|export|clear] - 비행 지점 이름 기록 (번역에 도움)",
+            ["CMD_FADE"] = "/ftt fade - 페이드 효과 켜기/끄기",
+            ["CMD_TIMEFORMAT"] = "/ftt timeformat [colon|words|seconds] - 시간 표시 형식 변경",
+            ["CMD_STYLE"] = "/ftt style <name> - 바 스타일 변경",
+            ["CMD_STYLELIST"] = "/ftt style list - 모든 스타일 보기",
+        },
+        ["ptBR"] = {
+            ["CMD_SCAN"] = "/ftt scan [auto|export|clear] - Registrar nomes dos pontos de voo (ajuda a traduzir)",
+            ["CMD_FADE"] = "/ftt fade - Ativar/desativar o esmaecimento",
+            ["CMD_TIMEFORMAT"] = "/ftt timeformat [colon|words|seconds] - Alterar o formato do tempo",
+            ["CMD_STYLE"] = "/ftt style <name> - Alterar o estilo da barra",
+            ["CMD_STYLELIST"] = "/ftt style list - Mostrar todos os estilos",
+        },
+    }
+    T.esMX = T.esES
+    for key, text in pairs(T[locale] or {}) do
+        FTT.L[key] = text
+    end
+end

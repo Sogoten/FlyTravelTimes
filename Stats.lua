@@ -132,7 +132,7 @@ local function BuildFrame()
 
     frame.body = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     frame.body:SetPoint("TOPLEFT", 20, -42)
-    frame.body:SetPoint("RIGHT", frame, "RIGHT", -20, 0)
+    frame.body:SetWidth(340)
     frame.body:SetJustifyH("LEFT")
     frame.body:SetJustifyV("TOP")
     frame.body:SetSpacing(3)
@@ -186,6 +186,8 @@ function Stats:Refresh()
         out[#out + 1] = "|cffaaaaaa" .. T("STATS_EMPTY", "No flights recorded yet. Take a flight!") .. "|r"
     end
     frame.body:SetText(table.concat(out, "\n"))
+    -- Grow with the text, so long route names never run under the reset button
+    frame:SetHeight(math.max(250, math.ceil(frame.body:GetStringHeight() or 0) + 96))
 end
 
 function Stats:Toggle()

@@ -2,6 +2,25 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.3.2] - 2026-12-26
+
+### Added
+- `/ftt learned` - shows your learned flight times in a window you can copy.
+
+### Fixed
+- The statistics window now grows with its content instead of overlapping the Reset button.
+
+### Languages
+- Translated the remaining `/ftt` help lines.
+
+### Data (WoW Forever, Horde)
+- Camp Mojache → Marshal's Refuge: 304s
+- Undercity → Kargath: 336s
+- Undercity → Thorium Point: 391s
+- Hammerfall → Rog'mar: 326s
+
+---
+
 ## [1.3.1] - 2026-12-18
 
 ### Added

@@ -222,6 +222,27 @@ function Scan:Export()
     f.edit:HighlightText()
 end
 
+-- /ftt learned: flight times measured in-game, ready to copy
+function Scan:ExportLearned()
+    local L = FTT.L or {}
+    local lines = {}
+    for key, seconds in pairs(FlyTravelTimesDB.learned or {}) do
+        lines[#lines + 1] = string.format("%s = %d (%d:%02d)", key, seconds, math.floor(seconds / 60), seconds % 60)
+    end
+    if #lines == 0 then
+        Say(L["LEARNED_EMPTY"] or "No learned flight times yet.")
+        return
+    end
+    table.sort(lines)
+    local f = GetExportFrame()
+    f.title:SetText(string.format("FlyTravelTimes - %s (%d)", L["LEARNED_TITLE"] or "Learned flight times", #lines))
+    f.edit:SetText(table.concat(lines, "\n"))
+    f.scroll:SetVerticalScroll(0)
+    f:Show()
+    f.edit:SetFocus()
+    f.edit:HighlightText()
+end
+
 function Scan:Clear()
     FlyTravelTimesDB.scans = {}
     Say("Scan data cleared.")

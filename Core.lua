@@ -799,6 +799,9 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
         print(string.format("|cff00ff00%s:|r %s: %s", L["ADDON_NAME"] or "FlyTravelTimes",
             L["OPT_TIME_FORMAT"] or "Time format", FormatTime(105)))
 
+    elseif msg == "learned" then
+        if FTT.Scan then FTT.Scan:ExportLearned() end
+
     elseif msg == "resettimes" then
         FlyTravelTimesDB.learned = {}
         print(string.format("|cff00ff00%s:|r %s", L["ADDON_NAME"] or "FlyTravelTimes",
@@ -832,14 +835,15 @@ SlashCmdList["FLYTRAVELTIMES"] = function(msg)
         print("  " .. (L["CMD_RESET"] or "/ftt reset - Reset bar position"))
         print("  " .. (L["CMD_LOCK"] or "/ftt lock - Lock/unlock the bar position"))
         print("  " .. (L["CMD_FONTSIZE"] or "/ftt fontsize <6-32> - Set font size"))
+        print("  " .. (L["CMD_LEARNED"] or "/ftt learned - Show learned flight times"))
         print("  " .. (L["CMD_RESETTIMES"] or "/ftt resettimes - Clear learned flight times"))
-        print("  /ftt scan [auto|export|clear] - Record flight node names (help translate the addon)")
+        print("  " .. ((L["CMD_SCAN"] or "/ftt scan [auto|export|clear] - Record flight node names (help translate the addon)"):gsub("|+", "||")))
         print("  " .. (L["CMD_STATS"] or "/ftt stats - Show flight statistics"))
         print("  " .. (L["CMD_MINIMAP"] or "/ftt minimap - Show/hide the minimap button"))
-        print("  /ftt fade - Toggle fade animation")
-        print("  /ftt timeformat [colon|words|seconds] - Change time format")
-        print("  /ftt style <name> - Change bar style")
-        print("  /ftt style list - Show all available styles")
+        print("  " .. ((L["CMD_FADE"] or "/ftt fade - Toggle fade animation"):gsub("|+", "||")))
+        print("  " .. ((L["CMD_TIMEFORMAT"] or "/ftt timeformat [colon|words|seconds] - Change time format"):gsub("|+", "||")))
+        print("  " .. ((L["CMD_STYLE"] or "/ftt style <name> - Change bar style"):gsub("|+", "||")))
+        print("  " .. ((L["CMD_STYLELIST"] or "/ftt style list - Show all available styles"):gsub("|+", "||")))
         print("  " .. (L["CMD_HELP"] or "Drag the bar to move it"))
     end
 end

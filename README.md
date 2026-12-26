@@ -12,6 +12,8 @@ Works on **WoW Forever, Classic Era, TBC, MoP Classic and Retail**, for Horde an
 - **WoW Forever:** routes without a measured time are estimated from their legs and marked with `~`
 - 10 bar styles, custom textures and fonts (LibSharedMedia), fade animation, 3 time formats
 - Options panel: `/ftt config`
+- Flight statistics and minimap button: `/ftt stats`
+- LibDataBroker support (Titan Panel, ChocolateBar, ...)
 - Movable and lockable bar, adjustable size and font
 
 ## 🌍 Languages
@@ -34,6 +36,8 @@ On WoW Forever, flight point names are also supported in German, French, Spanish
 | `/ftt timeformat` | Change time format |
 | `/ftt fade` / `/ftt alert` | Fade animation / landing alert |
 | `/ftt estimate` | Flight time chat messages |
+| `/ftt stats` / `/ftt minimap` | Statistics window / minimap button |
+| `/ftt learned` | Show learned times (copyable) |
 | `/ftt resettimes` | Clear learned times |
 | `/ftt scan` | Record flight point names |
 
