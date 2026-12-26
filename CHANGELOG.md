@@ -2,6 +2,14 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.3.1] - 2026-12-18
+
+### Added
+- 🌍 **Statistics and minimap button translated** into German, French, Spanish (EU and Latin America), Russian, Simplified and Traditional Chinese, Italian, Korean and Portuguese (Brazil).
+- 📟 **Broker support** - FlyTravelTimes now shows up in Titan Panel, ChocolateBar, Bazooka and other LibDataBroker displays (flight count as text, statistics in the tooltip, left-click for the statistics window, right-click for options). Nothing is bundled: it appears when one of those addons is installed.
+
+---
+
 ## [1.3.0] - 2026-12-18
 
 ### Added

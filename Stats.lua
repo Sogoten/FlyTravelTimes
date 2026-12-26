@@ -58,12 +58,14 @@ function Stats:Record(from, to, seconds)
         s.longest = { t = seconds, key = key }
     end
     self:Refresh()
+    self:UpdateBroker()
 end
 
 function Stats:Reset()
     FlyTravelTimesDB.stats = nil
     DB()
     self:Refresh()
+    self:UpdateBroker()
 end
 
 -- Top routes sorted by number of flights
@@ -154,7 +156,7 @@ end
 
 if StaticPopupDialogs then
     StaticPopupDialogs["FLYTRAVELTIMES_RESET_STATS"] = {
-        text = "FlyTravelTimes: reset all flight statistics?",
+        text = T("STATS_RESET_CONFIRM", "FlyTravelTimes: reset all flight statistics?"),
         button1 = YES or "Yes",
         button2 = NO or "No",
         OnAccept = function() FTT.Stats:Reset() end,
@@ -293,9 +295,56 @@ function Stats:ToggleMinimap()
     return not FlyTravelTimesDB.minimapHide
 end
 
+--------------------------------------------------------------------
+-- LibDataBroker support (Titan Panel, ChocolateBar, Bazooka, ...)
+-- Uses the library only if another addon already loaded it; nothing is bundled.
+--------------------------------------------------------------------
+local broker
+function Stats:UpdateBroker()
+    if broker then
+        broker.text = tostring(DB().flights)
+    end
+end
+
+local function SetupBroker()
+    if broker or not LibStub then return end
+    local ldb = LibStub("LibDataBroker-1.1", true)
+    if not ldb then return end
+    broker = ldb:NewDataObject("FlyTravelTimes", {
+        type = "data source",
+        text = tostring(DB().flights),
+        label = "FlyTravelTimes",
+        icon = "Interface\\Icons\\INV_Misc_PocketWatch_02",
+        OnClick = function(_, mouse)
+            if mouse == "RightButton" then
+                if FTT.OpenOptions then FTT:OpenOptions() end
+            else
+                Stats:Toggle()
+            end
+        end,
+        OnTooltipShow = function(tt)
+            tt:AddLine("FlyTravelTimes", 0, 1, 0)
+            local lines, top = Stats:GetLines(3)
+            for _, l in ipairs(lines) do
+                tt:AddDoubleLine(l[1], l[2], 1, 0.82, 0, 1, 1, 1)
+            end
+            if #top > 0 then
+                tt:AddLine(" ")
+                tt:AddLine(T("STATS_TOP", "Most flown routes"), 0, 1, 0)
+                for _, r in ipairs(top) do
+                    tt:AddDoubleLine(RouteLabel(r.key), "x" .. r.n, 1, 1, 1, 0.7, 0.7, 0.7)
+                end
+            end
+            tt:AddLine(" ")
+            tt:AddLine(T("MINIMAP_HINT", "Left-click: statistics | Right-click: options | Drag: move"), 0.6, 0.6, 0.6)
+        end,
+    })
+end
+
 local init = CreateFrame("Frame")
 init:RegisterEvent("PLAYER_LOGIN")
 init:SetScript("OnEvent", function()
     DB()
     Stats:UpdateMinimapButton()
+    SetupBroker()
 end)
