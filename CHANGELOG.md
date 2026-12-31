@@ -2,6 +2,27 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.4.0] - 2026-12-31
+
+### Added
+- Two new bar styles: **Liquid** (cyan with a spiral pattern) and **Liquid Fire** (yellow, orange and red), with a golden frame, bubbles, particles and a glass reflection.
+- Ten more liquid styles on the same design, each with its own colour and pattern: **Gold, Violet, Bubblegum, Ocean, Emerald, Ruby, Sapphire, Magenta, Lime** and **Rose**.
+- **Christmas** bar style: candy cane liquid, red frame with a snow cap and falling flakes. Santa's sleigh flies ahead of the liquid with galloping reindeer, then takes off and fades out.
+
+### Changed
+- **Dragon Ball** style is now a Super Saiyan energy bar with its own artwork:
+  - Metallic gold frame and dark recessed track.
+  - Molten gold/orange liquid that follows the flight progress exactly.
+  - Four-frame flame aura around the whole bar, with a smooth crossfade, independent of progress.
+  - Electric discharges, glowing motes and rising embers.
+- WoW Forever: once every 24 hours, the first flight also mentions our new addon [LockSmithExpress](https://www.curseforge.com/wow/addons/locksmithexpress) in chat. Turning off flight time messages (`/ftt estimate`) hides it too.
+- The style picker now lists Classic first, then the liquid styles, Dragon Ball and Christmas.
+
+### Removed
+- Neon, Minimalist, Glowing, Glass, Retro, Cyberpunk, Fantasy and Modern styles. If you had one of them selected, the bar switches to Classic.
+
+---
+
 ## [1.3.2] - 2026-12-26
 
 ### Added

@@ -134,7 +134,7 @@ if FTT.BarStyles and FTT.BarStyles.GetStyleList then
         local row = math.floor((i - 1) / 2)
         local b = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
         b:SetSize(96, 22)
-        b:SetPoint("TOPLEFT", 330 + col * 100, -82 - row * 26)
+        b:SetPoint("TOPLEFT", 330 + col * 100, -82 - row * 24)
         b:SetText(style.name)
         b.key = style.key
         b:SetScript("OnClick", function(self)
@@ -157,9 +157,9 @@ local function MakeButton(labelText, x, y, onClick)
     return b
 end
 
-MakeButton(L["OPT_PREVIEW"] or "Preview bar (2 min)", 330, -230, StartPreview)
+MakeButton(L["OPT_PREVIEW"] or "Preview bar (2 min)", 330, -282, StartPreview)
 
-MakeButton(L["OPT_RESET_POS"] or "Reset position", 330, -262, function()
+MakeButton(L["OPT_RESET_POS"] or "Reset position", 330, -314, function()
     local f = FTT.timerFrame
     f:ClearAllPoints()
     f:SetPoint("CENTER", 0, 200)
@@ -168,12 +168,12 @@ MakeButton(L["OPT_RESET_POS"] or "Reset position", 330, -262, function()
     Print(L["POSITION_RESET"] or "Position reset")
 end)
 
-MakeButton(L["OPT_CLEAR_TIMES"] or "Clear learned times", 330, -294, function()
+MakeButton(L["OPT_CLEAR_TIMES"] or "Clear learned times", 330, -346, function()
     FlyTravelTimesDB.learned = {}
     Print(L["TIMES_RESET"] or "Learned flight times cleared")
 end)
 
-MakeButton(L["OPT_TEST_ALERT"] or "Test alert", 330, -326, function()
+MakeButton(L["OPT_TEST_ALERT"] or "Test alert", 330, -378, function()
     FTT.FireLandingAlert(FlyTravelTimesDB.alertSeconds or 10)
 end)
 
@@ -188,7 +188,7 @@ local function RefreshTimeFormatButton()
         FTT.FormatTime(105, FlyTravelTimesDB.timeFormat or "colon")))
 end
 
-timeFormatButton = MakeButton("", 330, -362, function()
+timeFormatButton = MakeButton("", 330, -414, function()
     local current = FlyTravelTimesDB.timeFormat or "colon"
     local idx = 1
     for i, v in ipairs(TIME_FORMATS) do
@@ -324,7 +324,7 @@ local function RefreshMediaButtons()
     end
 end
 
-textureButton = MakeButton("", 330, -394, function(self)
+textureButton = MakeButton("", 330, -446, function(self)
     OpenPicker(self, "statusbar", FTT.Media:Resolve("statusbar", FlyTravelTimesDB.barTexture), function(name)
         FlyTravelTimesDB.barTexture = name
         FTT.ApplyBarTexture()
@@ -333,7 +333,7 @@ textureButton = MakeButton("", 330, -394, function(self)
     end)
 end)
 
-fontButton = MakeButton("", 330, -426, function(self)
+fontButton = MakeButton("", 330, -478, function(self)
     OpenPicker(self, "font", FTT.Media:Resolve("font", FlyTravelTimesDB.barFont), function(name)
         FlyTravelTimesDB.barFont = name
         FTT.ApplyFontSize(FlyTravelTimesDB.fontSize)

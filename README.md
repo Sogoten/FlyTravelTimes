@@ -10,7 +10,7 @@ Works on **WoW Forever, Classic Era, TBC, MoP Classic and Retail**, for Horde an
 - Landing alert
 - **Learns your own flight times** and prefers them over the built-in data
 - **WoW Forever:** routes without a measured time are estimated from their legs and marked with `~`
-- 10 bar styles, custom textures and fonts (LibSharedMedia), fade animation, 3 time formats
+- 15 bar styles (Classic, 12 liquid styles, Dragon Ball, Christmas), custom textures and fonts (LibSharedMedia), fade animation, 3 time formats
 - Options panel: `/ftt config`
 - Flight statistics and minimap button: `/ftt stats`
 - LibDataBroker support (Titan Panel, ChocolateBar, ...)
