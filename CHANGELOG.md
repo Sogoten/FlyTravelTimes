@@ -2,6 +2,13 @@
 
 All notable changes to FlyTravelTimes will be documented in this file.
 
+## [1.4.1] - 2026-12-31
+
+### Changed
+- WoW Forever: the daily addon note now mentions [WubEx](https://www.curseforge.com/wow/addons/wubex), a fork of Wuber, instead of LockSmithExpress.
+
+---
+
 ## [1.4.0] - 2026-12-31
 
 ### Added

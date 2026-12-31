@@ -415,14 +415,14 @@ local function FireLandingAlert(seconds)
 end
 FTT.FireLandingAlert = FireLandingAlert
 
--- Once per 24 hours (account wide), WoW Forever only: a short note about LockSmithExpress
+-- Once per 24 hours (account wide), WoW Forever only: a short note about WubEx
 local function ShowAddonNote()
     if not (FlyTravelTimesDB.enabled and FlyTravelTimesDB.showEstimate) then return end
     if GetGameVersion() ~= "FOREVER" then return end
     local now = time()
     if now - (FlyTravelTimesDB.lastAddonNote or 0) < 86400 then return end
     FlyTravelTimesDB.lastAddonNote = now
-    print("|cff00ff00FlyTravelTimes:|r Got a locked box? Check out our new addon, |cffFFD700LockSmithExpress|r, on CurseForge!")
+    print("|cff00ff00FlyTravelTimes:|r Need a summon, food & water or a locked box opened? Check out our new addon, |cffFFD700WubEx|r (a fork of Wuber), on CurseForge!")
 end
 
 -- Start flight timer
